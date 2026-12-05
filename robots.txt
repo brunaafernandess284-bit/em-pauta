@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://em-pauta.netlify.app/sitemap.xml

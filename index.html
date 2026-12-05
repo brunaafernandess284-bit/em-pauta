@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Em Pauta · comportamento &amp; comunicação</title>
+<meta name="description" content="Em Pauta: blog de comportamento & comunicação. Por que a gente consome, compartilha e se comporta do jeito que se comporta, explicado de um jeito leve.">
+<link rel="canonical" href="https://em-pauta.netlify.app/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Em Pauta">
+<meta property="og:title" content="Em Pauta · comportamento &amp; comunicação">
+<meta property="og:description" content="Em Pauta: blog de comportamento & comunicação. Por que a gente consome, compartilha e se comporta do jeito que se comporta, explicado de um jeito leve.">
+<meta property="og:url" content="https://em-pauta.netlify.app/">
+<meta property="og:image" content="https://em-pauta.netlify.app/img/og-em-pauta.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf8f2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@500;700&family=Space+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: animado, curioso, de comunidade, como um caderno de comunicação.
+IDEA: um caderno quadriculado com marca-texto.
+PICTURE: "em pauta." gigante, grifo rosa, faixa rolante de temas.
+COLOUR and TYPE: papel quadriculado, rosa #f6bfd3, azul #bfe3ec, verde #b7d68e; DM Serif Display + Space Grotesk + Space Mono.
+LAYOUT: cabeçalho em pílula com temas, hero centralizado, faixa rolante, blocos em bandas cheias.
+*/
+:root{color-scheme:light;--paper:#fffdfb;--grid:rgba(30,30,30,.075);--ink:#1f1f1f;--soft:#4a4a4a;--pink:#f6bfd3;--pink2:#fbe1ea;--blue:#bfe3ec;--green:#b7d68e;--line:#2a2a2a;--serif:'DM Serif Display',Georgia,serif;--grot:'Space Grotesk',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+.topbar{text-align:center;font:12px var(--mono);padding:7px 12px;border-bottom:1px dashed var(--line);background:var(--paper)}
+.topbar a{text-decoration:none}
+body>header{position:relative;top:0;z-index:40;margin:14px auto 0;max-width:1320px;padding:0 max(4vw,16px)}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px 8px 18px;box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.logo{font:clamp(38px,4.4vw,48px)/1 var(--serif);text-decoration:none;letter-spacing:-.5px;white-space:nowrap}
+.logo small{display:block;font:11px var(--mono);letter-spacing:.5px;margin-top:4px}
+nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+nav a{font:12px var(--mono);text-transform:uppercase;letter-spacing:.6px;text-decoration:none;padding:10px 10px;border-radius:999px;transition:background .25s}
+nav a:hover{background:var(--pink2)}
+nav a.on{background:var(--pink)}
+.tn{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;border-top:1px dashed var(--line);padding:8px 0 2px;margin-top:2px}
+.tn a{--c:var(--pink);font:12px var(--mono);text-transform:uppercase;letter-spacing:.6px;text-decoration:none;padding:8px 6px;background:linear-gradient(var(--c),var(--c)) 0 90%/0 75% no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.tn a:hover,.tn a:focus-visible,.tn a.on{background-size:100% 75%}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;background:#fff;font:600 14px Inter,sans-serif;text-decoration:none;transition:transform .2s,box-shadow .2s;min-height:44px}
+.pill::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pink);border:1px solid rgba(0,0,0,.15)}
+.pill:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--line)}
+nav .pill{font-size:13px;margin-left:6px}
+main{min-height:70vh}
+/* hero */
+.hero{position:relative;text-align:center;padding:clamp(24px,3.5vw,48px) 0 clamp(50px,7vw,90px)}
+.h1x{font:clamp(64px,18vw,250px)/1.05 var(--serif);letter-spacing:-.045em;margin:0;padding-bottom:.12em;white-space:nowrap;position:relative;z-index:1}
+.h1a{display:inline-block;font:700 clamp(24px,4.4vw,54px)/1 var(--grot);letter-spacing:-.04em;background:linear-gradient(transparent 22%,var(--pink) 22%,var(--pink) 88%,transparent 88%);padding:.06em .3em;margin:.15em auto 0;position:relative;z-index:2;white-space:nowrap}
+.hero p.txt{max-width:560px;margin:22px auto 26px;color:var(--soft)}
+/* marquee */
+.mq{background:var(--green);border-block:1.5px solid var(--line);overflow:hidden;white-space:nowrap}
+.mq div{display:inline-block;padding:9px 0;font:13px var(--mono);text-transform:uppercase;letter-spacing:.6px;animation:mq 32s linear infinite}
+.mq span{padding:0 14px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+.sec{padding:clamp(48px,7vw,96px) 0}
+.ey{display:flex;align-items:center;justify-content:center;gap:8px;font:14px var(--mono);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px}
+.h2{font:700 clamp(26px,3.6vw,40px)/1.12 var(--grot);letter-spacing:-.02em;text-align:center;text-wrap:balance;margin:0 auto;max-width:820px}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.lead{text-align:center;max-width:min(620px,100%);margin:20px auto 0;color:var(--soft);line-height:1.6;text-wrap:balance;font-size:17px}
+/* posts */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:36px}
+.pc{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.pc:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--line)}
+.blk{aspect-ratio:16/9;border-bottom:1.5px solid var(--line);display:grid;place-items:center;font:clamp(28px,3vw,38px) var(--serif);background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:16px 16px}
+.pc .bd{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pc h3{margin:0;font:24px/1.15 var(--serif)}
+.pc p{margin:0;font-size:15px;color:var(--soft)}
+.meta{font:11px var(--mono);text-transform:uppercase;letter-spacing:.5px;color:var(--soft);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font:11px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.4px;padding:6px 10px;border:1px solid rgba(0,0,0,.25);color:var(--ink)}
+.empty{max-width:640px;margin:36px auto 0;text-align:center;background:#fff;border:1.5px dashed var(--line);border-radius:16px;padding:clamp(28px,5vw,48px)}
+.empty h3{font:clamp(28px,3.4vw,38px)/1.1 var(--serif);margin:0 0 10px}
+.empty p{color:var(--soft);margin:0 0 20px}
+/* club */
+.club{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.club h2{font:clamp(38px,5vw,58px)/1 var(--serif);margin:10px 0 18px;letter-spacing:-.02em}
+.club h4{font:700 18px/1.35 var(--grot);margin:0 0 16px}
+.club p{color:var(--soft);margin:0 0 14px}
+.panel{position:relative;border-radius:14px;border:1.5px solid var(--line);overflow:hidden;aspect-ratio:4/4.3}
+.panel svg{width:100%;height:100%;display:block}
+/* band */
+.band-pink{background:var(--pink);background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:14px 14px;border-block:1.5px solid var(--line)}
+.author{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:clamp(22px,4vw,40px);max-width:880px;margin:30px auto 0}
+.av{width:clamp(96px,14vw,140px);aspect-ratio:1;border-radius:50%;background:var(--blue);border:1.5px solid var(--line);display:grid;place-items:center;font:clamp(36px,5vw,52px) var(--serif)}
+.author h3{font:30px/1.1 var(--serif);margin:0 0 8px}
+.author p{margin:0 0 10px;color:var(--soft)}
+/* page heads */
+.ph{text-align:center;padding:clamp(24px,3.5vw,44px) 0 26px;position:relative}
+.ph h1{font:clamp(44px,7vw,84px)/1 var(--serif);margin:0;letter-spacing:-.02em}
+.ph h1 em{font-style:normal;background:linear-gradient(transparent 30%,var(--pink) 30%,var(--pink) 96%,transparent 96%);padding:0 .1em}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:12px var(--mono);text-transform:uppercase;min-height:44px;transition:background .2s,transform .2s}
+.chip:hover{transform:translateY(-2px);background:var(--c,var(--pink2))}
+.chip.on{background:var(--ink);color:#fff}
+#lista{transition:opacity .3s,transform .3s}
+#lista.out{opacity:0;transform:translateY(10px)}
+/* article */
+.art-hd{max-width:1200px;margin:0 auto;text-align:center;padding:clamp(48px,7vw,90px) 0 0}
+.art-hd h1{font:clamp(38px,6vw,68px)/1.06 var(--serif);margin:14px 0 18px;max-width:none;letter-spacing:-.02em;text-wrap:pretty}
+.art-hd .hl{background:linear-gradient(transparent 60%,var(--pink) 60%,var(--pink) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
+.art-hd .dek{font-size:clamp(18px,1.6vw,22px);color:var(--soft);max-width:none;margin:0 auto 18px}
+.art-hd .meta{justify-content:center}
+.body{max-width:860px;margin:0 auto;padding:44px 0 20px;font-size:18px}
+.body h2{font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.8px;display:table;padding:5px 10px;border:1px solid rgba(0,0,0,.25);margin:36px 0 12px}
+.body h2.k5{background:#ffb3a7}.body h2.k1{background:var(--pink)}.body h2.k2{background:var(--blue)}.body h2.k3{background:var(--green)}.body h2.k4{background:var(--ink);color:#fff}
+.body p{margin:0 0 16px}
+/* sobre */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.step{position:relative;padding:30px 20px 22px;background:#fff3a8;box-shadow:3px 8px 14px rgba(0,0,0,.13);transform:rotate(var(--r,-2deg));clip-path:polygon(0 0,100% 0,100% calc(100% - var(--fold,22px)),calc(100% - var(--fold,22px)) 100%,0 100%);animation:stick .7s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--d,0) * 120ms + 200ms);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.step::before{content:"";position:absolute;top:-4px;left:50%;width:72px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.06)}
+.step::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(135deg,rgba(0,0,0,.16) 0 50%,transparent 50%)}
+.step{transition:transform .5s cubic-bezier(.3,1.5,.5,1),box-shadow .5s ease}
+.step::after{transition:width .45s ease,height .45s ease}
+.step:hover{transform:rotate(0) translateY(-10px) scale(1.04);box-shadow:6px 16px 22px rgba(0,0,0,.18);z-index:2}
+.step:hover{--fold:38px}.step:hover::after{width:38px;height:38px}
+.step:hover i{display:inline-block;animation:pula .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pula{0%{transform:none}40%{transform:translateY(-8px) rotate(-8deg)}100%{transform:none}}
+.step:hover::before{animation:fita .6s ease}
+@keyframes fita{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(4deg)}}
+.step:nth-child(1){background:var(--pink);--r:-2.5deg;--d:0}.step:nth-child(2){background:var(--blue);--r:1.8deg;--d:1}.step:nth-child(3){background:var(--green);--r:-1.2deg;--d:2}.step:nth-child(4){background:#ffe27a;--r:2.4deg;--d:3}
+@keyframes stick{from{opacity:0;transform:translateY(-30px) rotate(-12deg) scale(.9)}to{opacity:1;transform:rotate(var(--r,-2deg))}}
+.step i{font:normal 40px/1 var(--serif)}
+.step h3{font:700 18px var(--grot);margin:10px 0 6px}
+.step p{margin:0;font-size:15px}
+@media(prefers-reduced-motion:reduce){.step{animation:none}}
+/* form */
+.form{max-width:560px;margin:34px auto 0;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:clamp(22px,4vw,36px);display:grid;gap:16px;text-align:left}
+.form label{font:12px var(--mono);text-transform:uppercase;letter-spacing:.5px;display:grid;gap:6px}
+.form input,.form select{font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);min-height:48px}
+.form .pill{justify-content:center;background:var(--pink)}
+.form .pill::before{background:#fff}
+.ok{display:none;text-align:center;padding:14px;border-radius:10px;background:var(--green);border:1.5px solid var(--line)}
+.ok.show{display:block;animation:up .5s both}
+.note{font:12px var(--mono);color:var(--soft);text-align:center;margin-top:18px}
+/* em 1 minuto */
+.rail-wrap{position:relative;margin-top:34px}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(4vw,16px) 22px;scrollbar-width:none;scroll-behavior:smooth}
+.rail::-webkit-scrollbar{display:none}
+.um{flex:0 0 clamp(260px,27vw,300px);scroll-snap-align:center;border:1.5px solid var(--line);border-radius:16px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;background:var(--c);background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:16px 16px;transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s}
+.um:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:5px 5px 0 var(--line)}
+.um .meta{color:var(--ink)}
+.um h3{margin:0;font:26px/1.12 var(--serif)}
+.um p{margin:0;font-size:15px;line-height:1.55}
+.um .em{font-size:34px;line-height:1}
+.arr{position:absolute;top:42%;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;z-index:3;font-size:20px;transition:background .2s}
+.arr:hover{background:var(--pink)}
+.arr.l{left:max(1.5vw,6px)}.arr.r{right:max(1.5vw,6px)}
+.secttl{display:flex;align-items:end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:34px}
+.secttl h2{font:clamp(36px,5vw,56px)/1.05 var(--serif);margin:8px 0 0;letter-spacing:-.02em}
+.secttl p{margin:14px 0 0;color:var(--soft);max-width:520px;line-height:1.55}
+.secttl .pill{flex:none}
+/* decodificando */
+.dec{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;margin-top:6px}
+.dec .lado{background:var(--ink);color:#fff;padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;gap:0;justify-content:center;min-height:340px}
+.dec .lado .tag{background:var(--pink);align-self:flex-start;margin-bottom:22px}
+.dec .lado h3{font:clamp(32px,4vw,46px)/1.1 var(--serif);margin:0 0 16px}
+.dec .lado p{margin:0;opacity:.8}
+.dec .big{font:clamp(60px,7vw,90px)/.6 var(--serif);color:var(--pink);height:.45em;margin-bottom:14px}
+.dec .partes{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
+.dec .pt{padding:clamp(20px,3vw,30px);border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.dec .pt:nth-child(n+3){border-bottom:0}
+.dec .pt h4{font:12px var(--mono);text-transform:uppercase;letter-spacing:.6px;margin:0 0 14px;display:inline-block;padding:4px 8px;background:var(--k)}
+.dec .pt p{margin:0;font-size:15.5px;line-height:1.65}
+/* curadoria */
+.cur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.cu{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s}
+.cu:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--line)}
+.cu .top{aspect-ratio:4/3;display:grid;place-items:center;font-size:64px;border-bottom:1.5px solid var(--line);background:var(--c);background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:16px 16px}
+.cu .bd{padding:18px 18px 22px;display:flex;flex-direction:column;gap:8px}
+.cu h3{margin:0;font:24px/1.1 var(--serif)}
+.cu p{margin:0;font-size:15px;color:var(--soft)}
+@media(max-width:900px){.cur{grid-template-columns:1fr 1fr}.dec{grid-template-columns:1fr}.dec .lado{min-height:0}}
+@media(max-width:560px){.cur,.dec .partes{grid-template-columns:1fr;grid-auto-rows:auto}.dec .pt{border-left:0}.dec .pt:nth-child(3){border-bottom:1.5px solid var(--line)}.arr{display:none}}
+/* matéria */
+.prog{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;background:transparent}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6bfd3,#d9c8f5,#bfe3ec);transition:width .1s linear}
+.pimg{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1.5px solid var(--line)}
+.capa-art{max-width:1200px;margin:34px auto 0;text-align:center}
+.capa-art img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 52%;display:block;margin:0 auto;border:1.5px solid var(--line);border-radius:16px;box-shadow:6px 6px 0 var(--pink)}
+.capa-art figcaption{text-align:center;margin-top:12px}
+figcaption{font:9px/1.4 var(--mono);color:#8a8a8a;margin-top:5px;letter-spacing:.1px}
+.ft-img{margin:28px 0}
+.ft-img img{width:100%;display:block;border:1.5px solid var(--line);border-radius:14px}
+.ft-img.wide{margin-inline:clamp(-140px,-10vw,0px)}
+.ft-img.side img{max-height:520px;object-fit:cover}
+.duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;margin:6px 0 16px;clear:both}
+.duo-r{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.duo-t .slogans{margin:18px 0 0}
+.duo-f{margin:0;display:flex;flex-direction:column}
+.duo-im{position:relative;flex:1;min-height:200px}
+.duo-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 50%;border:1.5px solid var(--line);border-radius:14px}
+.duo-t p{margin:0 0 16px}.duo-t p:last-child{margin-bottom:0}
+@media(max-width:700px){.duo,.duo-r{grid-template-columns:1fr}.duo-r .duo-f{order:-1}.duo-im{min-height:0;aspect-ratio:4/3}}
+.ft-img.fl,.ft-img.fr{width:min(44%,380px);margin:6px 0 16px}
+.ft-img.fl{float:left;margin-right:28px}.ft-img.fr{float:right;margin-left:28px}
+.ft-img.fl img,.ft-img.fr img{aspect-ratio:4/3;object-fit:cover}
+.ft-img.alto img{aspect-ratio:3/4;object-position:50% 78%}
+.body h2,.body .slogans,.body .tl,.body .stats,.body .licoes,.body .receita,.body .reel,.body .extras,.body .resumo{clear:both}
+.body::after{content:"";display:block;clear:both}
+.resumo{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:26px;box-shadow:4px 4px 0 var(--pink)}
+.resumo ul{margin:0;padding-left:20px}.resumo li{margin:6px 0;font-size:16px}
+.abre{font:clamp(21px,2.3vw,25px)/1.45 var(--serif)}
+.pq{font:clamp(28px,3.6vw,40px)/1.15 var(--serif);margin:30px 0;padding:6px 0 6px 22px;border-left:5px solid var(--pink);text-wrap:balance}
+.reel{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;background:var(--pink2);border:1.5px solid var(--line);border-radius:14px;padding:18px;margin:24px 0}
+.reel img{width:120px;border-radius:6px;border:1px solid rgba(0,0,0,.2);box-shadow:3px 3px 0 var(--line)}
+.reel p{margin:8px 0 0;font-size:15px}
+.rr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:22px var(--serif);margin-top:6px}
+.rr i{font-style:normal;font-family:var(--mono);font-size:16px}
+.rr b{background:#fff;padding:0 6px;border:1px solid var(--line)}
+.tl{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px;margin:22px 0}
+.tl-anos{display:flex;gap:8px;flex-wrap:wrap;position:relative}
+.tl-a{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:700 15px var(--grot);min-height:44px;transition:background .3s,transform .3s}
+.tl-a:hover{transform:translateY(-2px)}
+.tl-a.on{background:var(--c)}
+.tl-card{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;margin-top:16px;padding:18px;border-radius:12px;background:var(--c,#ffe27a);min-height:150px}
+.tl-ano{font:clamp(44px,6vw,64px)/1 var(--serif)}
+.tl-card h4{font:700 19px var(--grot);margin:4px 0 6px}
+.tl-card p{margin:0 0 10px;font-size:15.5px}
+.sm{border:0;background:none;font:12px var(--mono);text-transform:uppercase;text-decoration:underline;padding:6px 0;min-height:32px}
+.tl-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font:12px var(--mono)}
+.tl-moral{margin-top:16px;padding-top:16px;border-top:1.5px dashed var(--line)}
+.tl-moral p{margin:10px 0 0;font:clamp(20px,2.2vw,24px)/1.35 var(--serif)}
+.tl-nav .pill{padding:8px 14px;font-size:13px;min-height:40px}
+.slogans{display:grid;gap:12px;margin:22px 0}
+.sl{background:var(--ink);color:#fff;border-radius:12px;padding:16px 18px 16px;position:relative;overflow:hidden}
+.sl .ao{display:inline-block;font:11px var(--mono);background:#e3263c;color:#fff;padding:3px 8px;margin-bottom:8px;letter-spacing:.6px;animation:pisca 1.6s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.45}}
+.sl b{display:block;font:400 clamp(22px,2.6vw,28px)/1.2 var(--serif)}
+.sl p{margin:6px 0 0;opacity:.8;font-size:15px}
+.twist{border:1.5px dashed var(--line);border-radius:14px;padding:20px;margin:24px 0;background:#fffbe6}
+.twist p{margin:10px 0 0}.twist .big{font:22px/1.3 var(--serif)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.st-c{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.st-c p{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.st-c .fonte{font:10px/1.45 var(--mono);color:#7a7a7a;border-top:1px dashed rgba(0,0,0,.25);padding-top:8px;margin-top:12px}.st-c .fonte a{color:inherit}
+.bar{display:grid;grid-template-columns:40px 1fr 48px;gap:10px;align-items:center;margin-top:12px;font:13px var(--mono)}
+.bar b{font:700 18px var(--grot);text-align:right}
+.tr{height:20px;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+.tr i{display:block;height:100%;width:0;background:var(--c);transition:width 1.6s cubic-bezier(.22,.61,.36,1)}
+.receita{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.receita span{border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff;font:600 14px Inter,sans-serif}
+.receita span:nth-of-type(1){background:#f6bfd3}.receita span:nth-of-type(2){background:#bfe3ec}.receita span:nth-of-type(3){background:#b7d68e}.receita span:nth-of-type(4){background:#ffe27a}
+.receita i{font-style:normal;font:700 18px var(--grot)}
+.licoes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.lc{background:var(--c);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.lc p{margin:8px 0 0;font-size:16px}
+.extras{margin-top:44px;border-top:1.5px dashed var(--line);padding-top:10px}
+.xt{font:clamp(26px,3vw,32px)/1.1 var(--serif);margin:28px 0 12px}
+.ind{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px}
+.ix{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;transition:transform .3s,box-shadow .3s}
+.ix:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--line)}
+.ix img{width:62px;aspect-ratio:2/3;object-fit:cover;border-radius:4px;border:1px solid rgba(0,0,0,.2)}
+.ix h4{margin:0;font:700 14.5px/1.25 var(--grot)}
+.ix .meta{font-size:10.5px;margin:3px 0}
+.ix p{margin:0;font-size:13.5px;line-height:1.45;color:var(--soft)}
+.capa{width:62px;aspect-ratio:2/3;border-radius:4px;border:1px solid var(--line);background:var(--c);display:flex;flex-direction:column;justify-content:space-between;padding:6px 5px;box-shadow:2px 2px 0 var(--line)}
+.capa b{font:400 10.5px/1.1 var(--serif)}
+.capa span{font:7px/1.2 var(--mono);text-transform:uppercase}
+.dt{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.dt summary{cursor:pointer;font:700 16px var(--grot);min-height:32px;display:flex;align-items:center}
+.dt h4{font:12px var(--mono);text-transform:uppercase;margin:16px 0 6px}
+.dt ul{margin:0;padding-left:20px;font-size:14.5px}.dt li{margin:4px 0}
+.dt li a{text-decoration:none;background:linear-gradient(var(--pink),var(--pink)) 0 100%/100% 2px no-repeat;padding-bottom:1px;transition:background-size .3s}.dt li a:hover{background-size:100% 100%}.dt li a::after{content:" ↗";font-size:12px}.dt .src{color:var(--soft);font-size:13px}
+.esp{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin-bottom:40px;box-shadow:6px 6px 0 var(--blue)}
+.esp-hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.esp-hd h3{font:clamp(30px,4vw,44px)/1.05 var(--serif);margin:6px 0 6px}
+.esp-hd p{margin:0;color:var(--soft)}
+@media(max-width:700px){.stats,.licoes{grid-template-columns:1fr}.reel{grid-template-columns:84px 1fr}.reel img{width:84px}.tl-card{grid-template-columns:1fr}.ft-img.wide{margin-inline:0}.ft-img.fl,.ft-img.fr{float:none;width:100%;margin:22px 0}}
+.curl{display:grid;gap:22px;transition:opacity .25s}
+.pac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:box-shadow .35s}
+.pac:hover{box-shadow:6px 6px 0 var(--blue)}
+.pac-capa{position:relative;display:block;min-height:340px;text-decoration:none;color:#fff;overflow:hidden}
+.pac-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.pac-capa:hover img{transform:scale(1.04)}
+.pac-capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.78))}
+.pac-tx{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:22px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pac-tx .tag{color:var(--ink)}
+.pac-tx h3{margin:0;font:clamp(28px,3vw,36px)/1.05 var(--serif)}
+.pac-tx p{margin:0;font-size:14px;opacity:.85}
+.pac-tx .pill{color:var(--ink);padding:8px 14px;font-size:13px;min-height:40px}
+.pac-ind{padding:18px 20px;border-left:1.5px solid var(--line)}
+.pac-ind h4{font:12px var(--mono);text-transform:uppercase;letter-spacing:.6px;margin:4px 0 8px}
+.pac-ind ul{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.mi{display:grid;grid-template-columns:34px 1fr;gap:9px;align-items:center}
+.mi img,.mi .capa{width:34px;aspect-ratio:2/3;object-fit:cover;border-radius:3px;border:1px solid rgba(0,0,0,.2);padding:0;box-shadow:none}
+.mi .capa b,.mi .capa span{display:none}
+.mi b{display:block;font:600 13.5px/1.25 Inter,sans-serif}
+.mi span{display:block;font:11px/1.3 var(--mono);color:var(--soft)}
+@media(max-width:860px){.pac{grid-template-columns:1fr}.pac-capa{min-height:260px}.pac-ind{border-left:0;border-top:1.5px solid var(--line)}}
+@media(max-width:480px){.pac-ind ul{grid-template-columns:1fr}}
+#topo{position:fixed;right:clamp(14px,3vw,32px);bottom:clamp(14px,3vw,32px);z-index:50;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--pink);display:grid;place-items:center;font:700 20px var(--grot);box-shadow:3px 3px 0 var(--line);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s,transform .35s,background .2s}
+#topo.on{opacity:1;transform:none;pointer-events:auto}
+#topo:hover{background:#fff}
+.um-top{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:24px;box-shadow:5px 5px 0 var(--pink)}
+.um-top ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}
+.um-top li{display:grid;gap:2px;padding-left:16px;border-left:3px solid var(--pink)}
+.um-top a{text-decoration:none}.um-top b{font:400 clamp(20px,2vw,24px)/1.2 var(--serif)}.um-top a:hover b{text-decoration:underline}
+.um-top li span{color:var(--soft);font-size:15px}
+.umm-l{display:grid;gap:22px}
+.umm{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:var(--pink2);transition:box-shadow .35s}
+.umm:hover{box-shadow:6px 6px 0 var(--line)}
+.umm-img{display:block;position:relative;min-height:280px;border-right:1.5px solid var(--line);overflow:hidden}
+.umm-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.umm:hover .umm-img img{transform:scale(1.04)}
+.umm-bd{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.umm-bd h3{margin:0;font:clamp(26px,2.6vw,34px)/1.1 var(--serif)}
+.umm-bd ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px}
+@media(max-width:760px){.umm{grid-template-columns:1fr}.umm-img{min-height:200px;border-right:0;border-bottom:1.5px solid var(--line)}}
+.dq-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.dq{background:var(--c);border:1.5px solid var(--line);border-radius:16px;padding:20px;transition:transform .3s,box-shadow .3s}
+.dq:hover{transform:translate(-3px,-3px) rotate(-.5deg);box-shadow:5px 5px 0 var(--line)}
+.dq h3{font:24px/1.15 var(--serif);margin:8px 0 6px}.dq p{margin:0;font-size:15px}
+/* footer */
+footer{background:var(--ink);color:#fff;margin-top:clamp(50px,7vw,90px)}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding:56px 0 40px}
+.ft .logo{font-size:56px}
+.ft h5{font:11px var(--mono);text-transform:uppercase;letter-spacing:.8px;color:var(--pink);margin:0 0 12px}
+.ft a{display:block;text-decoration:none;padding:4px 0;opacity:.85}
+.ft a:hover{opacity:1;color:var(--pink)}
+.ft p{opacity:.75;max-width:340px}
+.ft .cols{columns:2;column-gap:20px}
+.fb{border-top:1px solid rgba(255,255,255,.15);padding:18px 0;font:12px var(--mono);opacity:.6}
+/* transitions */
+.in .rv{animation:up 1.1s cubic-bezier(.22,.61,.36,1) both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}}
+@media(max-width:760px){
+.hd{flex-direction:column;align-items:stretch;padding:10px 12px}
+.logo{text-align:center}
+nav{justify-content:center}
+nav a{padding:8px 8px;font-size:11px}
+.tn{gap:0 10px}
+body>header{position:relative;top:0}
+.club{grid-template-columns:1fr}
+.author{grid-template-columns:1fr;text-align:center;justify-items:center}
+}
+@media(max-width:600px){.h1a{white-space:normal}}
+@media(max-width:520px){.steps,.ft{grid-template-columns:1fr}}
+/* ===== matéria 2: efeito Kardashian ===== */
+.mood{position:relative;max-width:1100px;margin:38px auto 0;display:grid;grid-template-columns:.75fr 1.6fr .8fr;gap:clamp(10px,2vw,26px);align-items:center;padding:10px 0}
+.pola{margin:0;background:#fff;border:1.5px solid var(--line);padding:10px 10px 12px;border-radius:4px;box-shadow:5px 6px 0 rgba(0,0,0,.08);transform:rotate(var(--r,0));transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.pola:hover{transform:rotate(0) scale(1.02)}
+.pola img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.pola.big img{aspect-ratio:3/2}
+.pola figcaption{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-top:8px;flex-wrap:wrap}
+.pola figcaption b{font:20px/1.1 var(--serif);font-weight:400}
+.pola figcaption span{font:9px var(--mono);color:#7a7a7a}
+.fita{position:absolute;width:92px;height:26px;background:rgba(246,191,211,.75);border:1px solid rgba(0,0,0,.06)}
+.fita.a{top:-2px;left:30%;transform:rotate(-8deg)}.fita.b{bottom:4px;right:18%;transform:rotate(6deg);background:rgba(191,227,236,.8)}
+.stories{position:relative;max-width:520px;margin:0 auto 30px;border:1.5px solid var(--line);border-radius:22px;padding:14px 18px 22px;background:var(--c,#f6bfd3);transition:background .5s;min-height:290px;box-shadow:6px 6px 0 var(--line);overflow:hidden}
+.st-bars{display:flex;gap:5px}.st-bars span{flex:1;height:4px;border-radius:4px;background:rgba(0,0,0,.15);overflow:hidden}.st-bars i{display:block;height:100%;width:0;background:var(--ink)}
+.st-top{display:flex;align-items:center;gap:9px;margin:12px 0 18px;font:12px var(--mono);position:relative;z-index:2}
+.st-av{width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font:15px var(--serif)}
+.st-n{margin-left:auto}
+.st-pp{border:1.5px solid var(--line);background:#fff;border-radius:50%;width:34px;height:34px;font-size:11px}
+.st-slide h3{font:clamp(24px,3vw,30px)/1.1 var(--serif);font-weight:400;margin:0 0 12px}
+.st-slide p{margin:0;font-size:17px}
+.st-tap{position:absolute;top:70px;bottom:0;width:40%;background:none;border:0;z-index:1}.st-tap.l{left:0;cursor:w-resize}.st-tap.r{right:0;cursor:e-resize}
+.sold{display:grid;grid-template-columns:1fr 1fr;gap:24px;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:22px;margin:14px 0 22px;position:relative}
+.sold h3,.feedbox h3,.quiz h3{font:28px/1.1 var(--serif);font-weight:400;margin:6px 0 8px}
+.sold p{margin:0 0 14px;font-size:16px}
+.sold-r{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;background:var(--pink2);border-radius:12px;padding:18px;overflow:hidden}
+.sold-num b{font:clamp(40px,5vw,56px)/1 var(--serif);font-weight:400;display:block}
+.sold-num span{font:12px var(--mono)}
+.sold-bar{height:14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}.sold-bar i{display:block;height:100%;width:0;background:#e88fb0}
+.sold-t{font:13px var(--mono)}
+.stamp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-14deg) scale(2.2);opacity:0;font:700 clamp(26px,4vw,40px)/1 var(--grot);color:#c2185b;border:4px solid #c2185b;padding:6px 14px;border-radius:8px;background:rgba(255,255,255,.85);pointer-events:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.stamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-14deg) scale(1)}
+.body .fonte{font:10px/1.45 var(--mono);color:#7a7a7a;margin:8px 0 18px}.body .fonte a{color:inherit}.sold .fonte{grid-column:1/-1;margin:0}
+.shelf{margin:18px 0 24px;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:20px 20px 0;overflow:hidden}
+.shelf-hd p{margin:4px 0 14px;font-size:16px}
+.shelf-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end;padding:0 6px}
+.box{position:relative;background:var(--c);border:1.5px solid var(--line);border-radius:10px 10px 4px 4px;min-height:150px;padding:30px 10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s}
+.box:nth-child(2n){min-height:180px}.box:nth-child(3){min-height:200px}
+.box:hover,.box:focus-visible{transform:translateY(-10px) rotate(-1.5deg);box-shadow:0 10px 0 -2px rgba(0,0,0,.15)}
+.box img{max-width:90%;max-height:54px;object-fit:contain;mix-blend-mode:multiply}
+.box b{font:20px/1.05 var(--serif);font-weight:400;text-align:center}
+.box-ano{position:absolute;top:8px;left:8px;font:11px var(--mono);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+.box img.box-ph{width:100%;max-width:none;max-height:none;height:96px;object-fit:cover;border-radius:6px;border:1.5px solid var(--line);mix-blend-mode:normal;order:2}.box-q{font:11px var(--mono);text-align:center}
+.shelf-wood{height:16px;margin:0 -20px;background:#d8b48a;border-top:1.5px solid var(--line)}
+.modal[hidden]{display:none}.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px}
+.modal-bg{position:absolute;inset:0;background:rgba(31,31,31,.45);opacity:0;transition:opacity .3s}
+.modal-c{position:relative;width:min(560px,100%);max-height:90vh;overflow:auto;background:#fff;border:1.5px solid var(--line);border-radius:18px;box-shadow:8px 8px 0 var(--line);transform:translateY(30px) scale(.94);opacity:0;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.modal.on .modal-bg{opacity:1}.modal.on .modal-c{transform:none;opacity:1}
+.modal-c figure{margin:0}.modal-c figure img{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:16px 16px 0 0}
+.modal-c figcaption{font:9px var(--mono);color:var(--soft);padding:6px 18px 0}
+.mc-t{padding:16px 22px 22px;border-top:8px solid var(--c)}
+.mc-t h3{font:32px/1.05 var(--serif);font-weight:400;margin:6px 0 8px}.mc-t p{margin:0}
+.modal-x{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:22px;line-height:1}
+.bign{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:8px 0 26px;padding:18px 22px;border-left:6px solid var(--blue);background:rgba(191,227,236,.25);border-radius:0 14px 14px 0}
+.bn{font:clamp(44px,6vw,68px)/1 var(--serif);display:block}.bn-l{font:12px var(--mono)}
+.bign p{margin:0;font-size:17px}.bign .fonte{grid-column:1/-1;margin:0}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:18px 0 26px}
+.vs .pola img{aspect-ratio:1}
+.vs-x{font:48px var(--serif)}
+.grp{border:1.5px dashed var(--line);border-radius:16px;padding:20px;margin:16px 0 24px;background:#fff}
+.grp-q{font:22px var(--serif);margin-bottom:12px}
+.grp-b{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.grp .pill.on{background:var(--green)}
+.grp-r{background:var(--pink2);border-radius:12px;padding:14px 16px;margin-bottom:10px;min-height:96px}
+.grp-r b{display:block;font:600 17px Inter,sans-serif;margin-bottom:4px}.grp-r p{margin:0;font-size:16px}
+.chipsn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 28px}
+.cn{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px;border-top:10px solid var(--c);display:flex;flex-direction:column;gap:6px}
+.cn b{font:clamp(32px,4vw,42px)/1 var(--serif);font-weight:400}.cn span{font-size:15px;line-height:1.45;flex:1}.cn .fonte{margin:4px 0 0}
+.feedbox{display:grid;grid-template-columns:1fr 320px;gap:34px;align-items:center;margin:34px 0}
+.fb-l{position:relative}
+.nota{position:relative;background:#fff7c2;padding:26px 24px 20px;transform:rotate(-1.5deg);box-shadow:3px 6px 12px rgba(0,0,0,.12);max-width:420px}
+.nota-fita{position:absolute;top:-12px;left:30px;width:90px;height:24px;background:rgba(246,191,211,.85);transform:rotate(-4deg)}
+.nota h3{font:clamp(26px,3vw,32px)/1.1 var(--serif);font-weight:400;margin:0 0 10px}
+.nota p{font-size:16px;margin:0 0 10px}.fb-c{font:13px var(--mono);margin:0!important}
+.seta{position:absolute;right:-20px;bottom:-34px;width:110px;transform:rotate(8deg)}
+.phone{position:relative;background:#fff;border:9px solid #1f1f1f;border-radius:38px;padding:10px 8px 8px;box-shadow:0 18px 30px rgba(0,0,0,.18);transform:rotate(2deg)}
+.ph-notch{position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:90px;height:20px;background:#1f1f1f;border-radius:0 0 14px 14px}
+.ph-status{display:flex;justify-content:space-between;font:600 11px Inter,sans-serif;padding:0 10px 8px}
+.ph-top{display:flex;align-items:center;gap:10px;padding:0 6px 10px;border-bottom:1px solid rgba(0,0,0,.08);margin-bottom:6px}
+.ph-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:15px var(--serif);background:var(--pink);box-shadow:0 0 0 2px #fff,0 0 0 4px #e88fb0}
+.ph-top b{display:block;font:600 14px Inter,sans-serif}.ph-top small{font-size:11px;color:var(--soft)}
+.ph-dots{margin-left:auto;letter-spacing:1px;font-size:12px}
+.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.ph-bar{display:flex;justify-content:space-around;align-items:center;padding:10px 4px 4px;font-size:18px;border-top:1px solid rgba(0,0,0,.08);margin-top:6px}
+.ph-me{width:20px;height:20px;border-radius:50%;background:var(--pink);border:1.5px solid #1f1f1f}
+.post{aspect-ratio:1;border:0;padding:0;background:none;perspective:700px}
+.post-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1)}
+.post.flip .post-in{transform:rotateY(180deg)}
+.post-f,.post-b{position:absolute;inset:0;border-radius:2px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;padding:8px;text-align:left;border:1px solid rgba(0,0,0,.15)}
+.post-f{background:linear-gradient(160deg,#fff8 0%,transparent 55%),var(--c);justify-content:space-between;border:0}
+.post-e{font-size:34px;line-height:1;margin-top:6px}.post-f small{font:16px/1.1 var(--serif)}.post-f i{font:10px var(--mono);font-style:normal}
+.post-b{background:var(--ink);color:#fff;transform:rotateY(180deg);gap:1px;justify-content:center}
+.post-b small{font:9px var(--mono);text-transform:uppercase;color:var(--pink)}.post-b b{font:600 12px/1.25 Inter,sans-serif;margin-bottom:5px}
+.quiz{border:1.5px solid var(--line);border-radius:18px;padding:24px;background:#fff;margin:26px 0;box-shadow:6px 6px 0 var(--pink)}
+.qz-p{display:flex;align-items:center;gap:10px;font:12px var(--mono);margin:10px 0}.qz-bar{flex:1;height:8px;border-radius:8px;background:var(--pink2);overflow:hidden}.qz-bar i{display:block;height:100%;background:#e88fb0;transition:width .4s}
+.qz-q{font:22px/1.2 var(--serif);margin:6px 0 14px}
+.qz-ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qz-o{text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px;font-size:16px;min-height:52px;transition:background .2s,transform .2s}
+.qz-o:hover{background:var(--pink2);transform:translateY(-2px)}
+.qz-res h4{font:28px/1.15 var(--serif);font-weight:400;margin:6px 0 8px}.qz-res em{background:linear-gradient(transparent 55%,var(--pink) 55%)}
+.qz-res p{margin:0 0 14px}.qz-act{display:flex;gap:10px;flex-wrap:wrap}.qz-ok{font:13px var(--mono);margin:10px 0 0}
+.timer{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin:10px 0 22px;padding:22px;border-radius:18px;background:#ffd6cf;border:1.5px solid var(--line)}
+.timer p{margin:6px 0 14px;font-size:16px}
+.tm-c{position:relative;width:120px;height:120px}.tm-c svg{width:100%;height:100%}.tm-c circle#tmr{transition:stroke-dashoffset .2s linear;stroke:#e88fb0}
+.tm-c b{position:absolute;inset:0;display:grid;place-items:center;font:36px var(--serif);font-weight:400}
+.pill:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+.tile{display:grid;place-items:center;aspect-ratio:2/3;background:var(--c);border:1.5px solid var(--line);border-radius:8px;padding:10px;font:20px/1.1 var(--serif);text-align:center}
+.ix .tile{width:62px;font-size:11px;padding:4px;border-width:1px;border-radius:4px}.mi .tile.sm-t{width:34px;height:auto;display:block;aspect-ratio:2/3}.tile.sm-t{width:100%;height:100%;padding:0;font-size:0;border-radius:4px}
+@media(max-width:760px){.seta{display:none}.nota{max-width:none}.phone{transform:none}.mood{grid-template-columns:1fr 1fr}.mood .pola.big{grid-column:1/-1;order:-1}.sold,.feedbox,.timer{grid-template-columns:1fr}.shelf-row{grid-template-columns:repeat(3,1fr)}.chipsn{grid-template-columns:1fr}.qz-ops{grid-template-columns:1fr}.vs{grid-template-columns:1fr}.vs-x{text-align:center}.bign{grid-template-columns:1fr}.phone{max-width:330px;margin:0 auto}.tm-c{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.post-in,.box,.pola,.stamp,.modal-c{transition:none}}
+.body h2.pi{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:none;border:0;padding:0;margin:52px 0 18px;font:inherit;text-transform:none;letter-spacing:0;color:var(--ink)}
+.pi-n{position:relative;flex:none;display:inline-block;margin-left:-34px;padding:7px 16px 7px 22px;font:700 14px/1.2 var(--grot);background:var(--pc);border-radius:2px 6px 6px 2px;box-shadow:inset 9px 0 0 rgba(0,0,0,.13),2px 3px 0 rgba(0,0,0,.1);transform:translateX(-26px) rotate(-1.5deg);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+h2.pi.on .pi-n{transform:translateX(0) rotate(-1.5deg);opacity:1}
+h2.pi.on:hover .pi-n{transform:translateX(6px) rotate(0)}
+.pi-s{font:clamp(24px,3vw,32px)/1.12 var(--serif);flex:1;min-width:220px}
+.body h2.pi.k1{--pc:var(--pink)}.body h2.pi.k2{--pc:var(--blue)}.body h2.pi.k3{--pc:var(--green)}.body h2.pi.k4{--pc:#ffe27a}.body h2.pi.k5{--pc:#ffb3a7}
+@media(max-width:600px){.pi-n{margin-left:-10px;font-size:13px}.pi-s{min-width:0;flex-basis:100%;font-size:24px}}
+@media(prefers-reduced-motion:reduce){.pi-n{transition:none}}
+.teste{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px);box-shadow:6px 6px 0 var(--blue);max-width:1000px;margin:0 auto}
+.te-hd h2{font:clamp(28px,3.4vw,40px)/1.1 var(--serif);font-weight:400;margin:6px 0 8px}.te-hd p{margin:0 0 18px;color:var(--soft)}
+.te-bar{display:flex;align-items:center;gap:12px;font:12px var(--mono)}.te-bar i{flex:1;height:8px;border-radius:8px;background:var(--pink2);overflow:hidden}.te-bar b{display:block;height:100%;background:#e88fb0;transition:width .4s}
+.te-q{font:24px/1.2 var(--serif);margin:16px 0 14px}
+.te-ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.te-o{text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:13px 16px;font-size:16px;min-height:54px;transition:background .2s,transform .2s,box-shadow .2s}
+.te-o:hover{background:var(--pink2);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--line)}
+.te-res h3{font:clamp(24px,3vw,32px)/1.3 var(--serif);font-weight:400;margin:6px 0 10px}
+.te-t{text-decoration:none;background:linear-gradient(transparent 55%,var(--c) 55%,var(--c) 92%,transparent 92%);padding:0 .1em;margin-right:.2em}
+.te-res .grid{margin-top:10px}
+@media(max-width:640px){.te-ops{grid-template-columns:1fr}}
+.spo{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.spo-c{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.spo-c:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--pink)}
+.spo-c img{width:120px;height:120px;object-fit:cover;border-radius:10px;border:1px solid rgba(0,0,0,.15)}
+.spo-c h3{font:20px/1.15 var(--serif);font-weight:400;margin:8px 0 6px}
+.spo-c p{margin:0 0 8px;font-size:14px;line-height:1.45;color:var(--soft)}
+.spo-c .tag{font-size:10px}.spo-go{font:600 13px Inter,sans-serif}
+.cmini{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.cm{display:flex;align-items:center;gap:18px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.cm:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--blue)}
+.cm-st{position:relative;flex:none;width:96px;height:78px}
+.cm-st img,.cm-st .tile{position:absolute;top:0;left:calc(var(--k)*18px);width:48px;height:72px;aspect-ratio:auto;padding:0;object-fit:cover;border-radius:4px;border:1.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transform:rotate(calc((var(--k) - 1.5) * 5deg));transition:transform .3s}
+.cm:hover .cm-st img,.cm:hover .cm-st .tile{transform:rotate(calc((var(--k) - 1.5) * 9deg)) translateY(-3px)}
+.cm h3{font:22px/1.15 var(--serif);font-weight:400;margin:0 0 8px}
+.cm-ic{display:flex;flex-wrap:wrap;gap:8px}.cm-ic span{font:12px var(--mono);background:var(--pink2);border-radius:999px;padding:3px 10px}
+@media(max-width:520px){.spo-c{grid-template-columns:90px 1fr}.spo-c img{width:90px;height:90px}}
+.lupa{position:absolute;right:max(4vw,16px);top:0;z-index:5;display:flex;align-items:center;gap:0;width:50px;height:50px;padding:0 14px;overflow:hidden;background:#fff;border:1.5px solid var(--line);border-radius:999px;box-shadow:3px 3px 0 var(--pink);cursor:pointer;transition:width .45s cubic-bezier(.22,.61,.36,1),box-shadow .25s,transform .25s}
+.lupa svg{width:20px;height:20px;flex:none;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.lupa input{flex:1;width:0;border:0;outline:0;background:none;font:16px Inter,sans-serif;color:var(--ink);min-height:44px;margin-left:10px;opacity:0;transition:opacity .25s .1s}
+.lupa input::placeholder{color:#8a8a8a}
+.lupa:hover,.lupa:focus-within,.lupa:has(input:not(:placeholder-shown)){width:min(360px,calc(100vw - 32px));box-shadow:5px 5px 0 var(--blue);transform:translate(-1px,-1px)}
+.lupa:hover svg,.lupa:focus-within svg{transform:rotate(-20deg) scale(1.15)}
+.lupa:hover input,.lupa:focus-within input,.lupa:has(input:not(:placeholder-shown)) input{opacity:1}
+.ph{position:relative}.ph .lupa{top:4px}.ph .lupa:hover,.ph .lupa:focus-within,.ph .lupa:has(input:not(:placeholder-shown)){width:min(320px,calc(100vw - 32px))}
+.sec .wrap{position:relative}
+.sec .wrap>.lupa{top:0}
+@media(max-width:760px){.lupa{position:relative;right:auto;top:auto!important;margin:14px 0 18px auto}}
+
+.rabisco{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px);height:70px}
+.rabisco svg{width:100%;height:100%;overflow:visible}
+.chip.ico{display:inline-flex;align-items:center;gap:0;padding:0 12px;min-width:46px;min-height:46px;justify-content:center;transition:background .6s ease,padding .7s cubic-bezier(.25,.8,.25,1),color .4s ease}
+.chip.ico:hover{transform:none}
+.chip.ico .ce{font-size:19px;line-height:1;transition:transform .7s cubic-bezier(.25,.8,.25,1)}
+.chip.ico:hover .ce{transform:scale(1.08)}
+.chip.ico .cnm{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;margin-left:0;transition:max-width .7s cubic-bezier(.25,.8,.25,1),opacity .5s ease .1s,margin .7s cubic-bezier(.25,.8,.25,1)}
+.chip.ico:hover .cnm,.chip.ico:focus-visible .cnm,.chip.ico.on .cnm{max-width:170px;opacity:1;margin-left:8px}
+.chip.ico:hover,.chip.ico:focus-visible{padding:0 15px}
+.filt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:0 0 30px}
+.filt .chips{grid-column:2;margin:0}
+.filt .lupa{position:relative;right:auto;top:auto;grid-column:3;justify-self:end;margin:0}
+.filt .lupa:hover,.filt .lupa:focus-within,.filt .lupa:has(input:not(:placeholder-shown)){width:min(280px,100%)}
+@media(max-width:1100px){.filt{grid-template-columns:1fr}.filt .chips,.filt .lupa{grid-column:1}.filt .lupa{justify-self:end}.filt .lupa:hover,.filt .lupa:focus-within,.filt .lupa:has(input:not(:placeholder-shown)){width:min(340px,100%)}}
+@media(max-width:640px){
+body>header{margin-top:10px}
+.hd{padding:8px 10px;gap:8px;overflow:hidden;max-width:100%}
+.hd .logo{font-size:34px;text-align:center}
+nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:calc(100vw - 32px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar,.tn::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:7px 9px}
+nav .pill{min-height:36px;padding:6px 12px;font-size:12px}
+.tn{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:calc(100vw - 54px);scrollbar-width:none;gap:0 16px;padding:8px 2px 4px}
+.tn a{flex:none;font-size:11px}
+.sec{padding:40px 0}
+.hero{padding:22px 0 18px}
+.hero .txt{margin:14px auto 18px;font-size:15px}
+.rabisco{height:44px}
+.sec .h2{font-size:24px;line-height:1.15}
+.lead{font-size:15.5px}
+.grid{gap:14px;margin-top:24px}
+.gcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 0 6px;scrollbar-width:none}
+.gcar::-webkit-scrollbar{display:none}
+.gcar .pc{flex:0 0 78%;scroll-snap-align:start}
+.pc h3{font-size:19px}.pc .bd{padding:12px 14px 14px}
+.teste{padding:20px 16px;box-shadow:4px 4px 0 var(--blue)}
+.te-hd h2{font-size:26px}.te-hd p{font-size:14px}
+.te-q{font-size:20px;margin:12px 0 10px}
+.te-ops{grid-template-columns:1fr 1fr;gap:8px}
+.te-o{font-size:13.5px;padding:10px 11px;min-height:48px;line-height:1.3}
+.secttl{margin-bottom:20px;gap:12px}
+.secttl h2{font-size:32px}.secttl p{margin-top:8px;font-size:15px}
+.secttl .pill{min-height:38px;padding:7px 14px;font-size:13px}
+.spo,.cmini{grid-template-columns:1fr;gap:10px}
+.spo-c{grid-template-columns:76px 1fr;gap:12px;padding:10px}
+.spo-c img{width:76px;height:76px}
+.spo-c h3{font-size:17px;margin:6px 0 4px}.spo-c p{display:none}
+.dec .lado{padding:22px 20px}
+.dec .lado h3{font-size:28px;margin-bottom:10px}
+.dec .big{display:none}
+.dec .lado .tag{margin-bottom:12px}
+.dec .partes{grid-template-columns:1fr;grid-auto-rows:auto}
+.dec .pt{border-left:0!important;border-bottom:1.5px solid var(--line)!important;padding:16px 18px}
+.dec .pt:last-child{border-bottom:0!important}
+.dec .pt p{font-size:14.5px}
+.cm{padding:10px 12px;gap:12px}.cm h3{font-size:18px}
+.cm-st{width:80px;height:66px}.cm-st img,.cm-st .tile{width:40px;height:60px;left:calc(var(--k)*14px)}
+.panel{display:none}
+.club h2{font-size:32px}.club h4{font-size:16px}
+.author{grid-template-columns:auto 1fr;text-align:left;justify-items:start;gap:16px;padding:18px}
+.av{width:64px;font-size:26px}
+.author h3{font-size:22px}.author p{font-size:14px}
+.ft{grid-template-columns:1fr 1fr;gap:18px;padding:36px 0 24px}
+.ft>div:first-child{grid-column:1/-1}
+.ft>div:nth-child(2),.ft>div:nth-child(3){grid-column:1/-1}
+.ft>div:nth-child(2){columns:2;column-gap:20px}.ft>div:nth-child(2) h5{column-span:all}
+.ft .cols{columns:2}
+.ft .logo{font-size:40px}
+.ft a{padding:2px 0;font-size:14px}
+}
+.mi a{display:contents;color:inherit;text-decoration:none}.mi:hover b{text-decoration:underline}
+.ix[data-obra]{cursor:pointer}.ix[data-obra]:hover h4{text-decoration:underline}
+.obra{padding-top:clamp(24px,4vw,48px)}
+.voltar{display:inline-block;font:13px var(--mono);text-decoration:none;margin-bottom:24px}.voltar:hover{text-decoration:underline}
+.ob-g{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:clamp(24px,5vw,60px);align-items:start;max-width:1000px}
+.ob-cap img,.ob-cap .tile{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1.5px solid var(--line);box-shadow:8px 8px 0 var(--pink);display:block}
+.ob-cap .tile{font-size:28px}
+.ob-t h1{font:clamp(34px,5vw,58px)/1.05 var(--serif);font-weight:400;margin:10px 0 18px;letter-spacing:-.01em}
+.ob-t p{font-size:17px;line-height:1.65;margin:0 0 14px}
+.ob-pq{background:var(--pink2);border-left:5px solid var(--pink);border-radius:0 12px 12px 0;padding:14px 18px;margin:20px 0 24px}
+.ob-pq b{font:12px var(--mono);text-transform:uppercase;letter-spacing:.6px}.ob-pq p{margin:6px 0 0;font-size:16px}
+.ob-mais{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;margin-top:20px}
+.ob-m{text-decoration:none;display:flex;flex-direction:column;gap:8px}.ob-m img,.ob-m .tile{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;border:1.5px solid var(--line);transition:transform .3s}
+.ob-m:hover img,.ob-m:hover .tile{transform:translateY(-4px) rotate(-1deg)}.ob-m b{font:600 14px/1.3 Inter,sans-serif}
+@media(max-width:640px){.ob-g{grid-template-columns:1fr}.ob-cap{max-width:200px}}
+/* ===== menu (3 risquinhos) ===== */
+.hd-l{display:flex;align-items:center;gap:14px}
+.burger{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;transition:background .25s}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,width .3s}
+.burger:hover{background:var(--pink2)}.burger:hover span:nth-child(2){width:14px}
+.menu{position:fixed;inset:0;z-index:100}
+.menu[hidden]{display:none}
+.menu-bg{position:absolute;inset:0;background:rgba(31,31,31,.4);opacity:0;transition:opacity .35s}
+.menu-p{position:absolute;top:0;left:0;bottom:0;width:min(380px,88vw);background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-right:1.5px solid var(--line);padding:18px 22px 28px;overflow-y:auto;transform:translateX(-100%);transition:transform .4s cubic-bezier(.22,.61,.36,1)}
+.menu.on .menu-bg{opacity:1}.menu.on .menu-p{transform:none}
+.menu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.menu-top .logo{font-size:34px}
+.menu-x{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:22px;line-height:1}
+.busca{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;min-height:48px;box-shadow:3px 3px 0 var(--pink)}
+.busca svg{width:18px;height:18px;flex:none}
+.busca input{flex:1;border:0;outline:0;background:none;font:16px Inter,sans-serif;min-height:44px;width:0}
+.mres{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.mres a{display:block;background:#fff;border:1px solid rgba(0,0,0,.15);border-radius:10px;padding:8px 12px;text-decoration:none;font:600 14px/1.3 Inter,sans-serif}
+.mres a small{display:block;font:10px var(--mono);text-transform:uppercase;color:var(--soft);font-weight:400}
+.mres p{font-size:14px;color:var(--soft);margin:4px 2px}
+.menu-p h5{font:11px var(--mono);text-transform:uppercase;letter-spacing:.8px;margin:26px 0 10px;color:var(--soft)}
+.mtemas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mtemas a{display:flex;align-items:center;gap:8px;text-decoration:none;font:13px var(--mono);text-transform:uppercase;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:background .25s}
+.mtemas a:hover{background:var(--c)}
+.mdot{width:10px;height:10px;border-radius:50%;background:var(--c);border:1px solid rgba(0,0,0,.25);flex:none}
+.mpags{display:flex;flex-direction:column}
+.mpags a{font:26px/1.2 var(--serif);text-decoration:none;padding:8px 0;border-bottom:1px dashed rgba(0,0,0,.2);transition:padding .25s}
+.mpags a:hover{padding-left:8px}
+/* header no celular e tablet: risquinhos + logo + assinar */
+@media(max-width:900px){
+.hd{flex-direction:row!important;flex-wrap:nowrap;align-items:center!important;justify-content:space-between;padding:8px 10px!important;overflow:visible!important}
+.hd-l{gap:10px;min-width:0}
+.hd .logo{font-size:30px!important;text-align:left!important}
+.hd .logo small{font-size:9px}
+nav{max-width:none!important;overflow:visible!important;flex:none}
+nav a:not(.pill){display:none}
+nav .pill{min-height:38px;padding:7px 12px;font-size:12px;margin:0}
+.tn{display:none!important}
+}
+@media(max-width:380px){.hd .logo small{display:none}nav .pill::before{display:none}}
+/* lição: cards empilham no celular */
+@media(max-width:640px){.licoes{grid-template-columns:1fr}}
+/* ===== celular: diagramação reta e organizada ===== */
+@media(max-width:640px){
+.ph h1{font-size:clamp(30px,8.6vw,44px);line-height:1.1;padding:0 4px}
+.pola,.vs .pola,.nota,.phone{transform:none!important}
+.mood{grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.mood .pola{padding:6px 6px 8px}.mood .pola figcaption b{font-size:16px}.mood .pola figcaption span{font-size:9px}
+.fita,.nota-fita{display:none}
+.vs{gap:8px;margin:14px 0 20px}.vs-x{font-size:28px;line-height:1}
+.shelf{padding:16px 0 0}.shelf-hd{padding:0 16px}
+.shelf-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:16px 16px 0;align-items:end;scrollbar-width:none}
+.shelf-row::-webkit-scrollbar{display:none}
+.box{flex:0 0 44%;scroll-snap-align:start;min-height:200px!important}
+.box:hover,.box:focus-visible{transform:none}
+.shelf-wood{margin:0}
+.feedbox{gap:18px;margin:24px 0}
+.phone{max-width:300px;width:100%;margin:0 auto;border-width:7px;border-radius:30px}
+.post-e{font-size:26px;margin-top:2px}
+.post-f small{font-size:12.5px;line-height:1.15}
+.post-f i{display:none}
+.post-b b{font-size:11px}
+.reel{grid-template-columns:1fr;justify-items:center;text-align:center;gap:12px}
+.reel img{width:110px}
+.steps{grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.step{--r:0deg!important;padding:24px 14px 18px}
+.step i{font-size:30px}.step h3{font-size:15px;margin:6px 0 4px}.step p{font-size:13px;line-height:1.45}
+.pi-n{transform:none!important;opacity:1}
+.body h2.pi{margin:40px 0 14px;gap:10px}
+.in .rv{animation-duration:.6s}
+}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:640px){
+.topbar{font-size:10px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.um-top{display:none}
+.umm-img{min-height:0;aspect-ratio:16/9}
+.umm-bd{padding:16px;gap:10px}.umm-bd h3{font-size:22px}.umm-bd ul{font-size:14.5px;gap:5px;padding-left:18px}
+.umm-l{gap:16px}
+.pac-capa{min-height:0}
+.ph{padding-bottom:16px}
+.chips{gap:6px}
+.sec .wrap>.chips,.filt{margin-bottom:20px}
+}
+.dec .lado{position:relative;overflow:hidden;text-decoration:none;color:#fff;justify-content:flex-end!important;min-height:420px}
+.dec-ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+.dec .lado:hover .dec-ft{transform:scale(1.04)}
+.dec-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.82) 100%)}
+.dec .lado>.tag,.dec .lado>div{position:relative;z-index:1}
+.dec .lado>.tag{position:absolute;top:18px;left:18px;margin:0}
+.dec .lado h3{color:#fff}
+.dec-go{display:inline-block;margin-top:12px;font:600 13px var(--sans);border-bottom:1.5px solid var(--pink);padding-bottom:2px}
+.dec+.dec{margin-top:22px}
+.pc-k{font:10px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:#c2185b}
+.dpage .art-hd{text-align:center}
+.dp-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start;max-width:1100px;margin:34px auto 0}
+.dp-f{margin:0;position:sticky;top:24px}
+.dp-f img{width:100%;display:block;border:1.5px solid var(--line);border-radius:14px}
+.dp-s{position:relative;padding:4px 0 26px 66px;border-left:2px dashed rgba(0,0,0,.18);margin-left:20px}
+.dp-s:last-child{border-left-color:transparent}
+.dp-n{position:absolute;left:-21px;top:0;width:40px;height:40px;border-radius:50%;background:var(--k);border:1.5px solid var(--line);display:grid;place-items:center;font:600 13px var(--mono)}
+.dp-s h2{font:clamp(24px,2.6vw,32px)/1.1 var(--serif);font-weight:400;margin:4px 0 10px}
+.dp-s p{font-size:18px;line-height:1.65;margin:0}
+@media(max-width:760px){.dp-g{grid-template-columns:1fr}.dp-f{position:static;max-width:320px;margin:0 auto}.dp-s{padding-left:44px;margin-left:16px}.dp-n{left:-17px;width:32px;height:32px;font-size:12px}.dp-s p{font-size:16.5px}.dec .lado{min-height:340px}}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="#newsletter">A pauta da semana chega toda segunda: assine a newsletter</a></div>
+<header><div class="hd">
+<div class="hd-l"><button class="burger" id="mbtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><a class="logo" href="#inicio" aria-label="Em Pauta, início">em pauta.<small>comportamento &amp; comunicação</small></a></div>
+<nav id="nav">
+<a href="#inicio" data-r="inicio">Início</a>
+<a href="#blog" data-r="blog" data-f="todos">Blog</a>
+<a href="#um-minuto" data-r="um-minuto">1 minuto</a>
+<a href="#decodificando" data-r="decodificando">Decodificando</a>
+<a href="#curadoria" data-r="curadoria">Indicações</a>
+<a href="#sobre" data-r="sobre">Sobre</a>
+<a class="pill" href="#newsletter" data-r="newsletter">Assinar</a>
+</nav>
+<div class="tn" id="tn" aria-label="Temas"></div>
+</div></header>
+<div class="menu" id="menu" hidden><div class="menu-bg" data-mclose="1"></div><aside class="menu-p" role="dialog" aria-modal="true" aria-label="Menu"><div class="menu-top"><span class="logo">em pauta.</span><button class="menu-x" data-mclose="1" aria-label="Fechar menu">×</button></div>
+<label class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input type="search" id="mq" placeholder="Buscar no Em Pauta" aria-label="Buscar no Em Pauta"></label><div class="mres" id="mres"></div>
+<h5>Temas</h5><div class="mtemas" id="mtemas"></div>
+<h5>Páginas</h5><div class="mpags"><a href="#inicio">Início</a><a href="#blog" data-f="todos">Blog</a><a href="#um-minuto">Em 1 minuto</a><a href="#decodificando">Decodificando</a><a href="#curadoria">Indicações</a><a href="#sobre">Sobre</a><a href="#newsletter">Newsletter</a></div></aside></div>
+<main id="app"></main>
+<button id="topo" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+<footer><div class="wrap">
+<div class="ft">
+<div><div class="logo">em pauta.</div><p>Em Pauta: por que as pessoas pensam, reagem e se comunicam como se comunicam, e o que isso ensina a quem comunica.</p></div>
+<div><h5>Navegue</h5><a href="#inicio">Início</a><a href="#blog">Blog</a><a href="#um-minuto">Em 1 minuto</a><a href="#decodificando">Decodificando</a><a href="#curadoria">Indicações</a><a href="#sobre">Sobre</a><a href="#newsletter">Newsletter</a></div>
+<div><h5>Temas</h5><div class="cols" id="ftt"></div></div>
+</div>
+<div class="fb">© 2026 Em Pauta · por Bruna Fernandes</div>
+</div></footer>
+
+<script>
+{
+/* Temas do blog: nome e cor do grifo */
+const T=[
+['marketing','Marketing','#f6bfd3'],
+['geopolitica','Geopolítica','#bfe3ec'],
+['historia','História','#b7d68e'],
+['cultura-pop','Cultura pop','#ffe27a'],
+['musica','Música','#d9c8f5'],
+['cinema','Cinema','#ffcfa8'],
+['moda','Moda','#c4efd9'],
+['comportamento','Comportamento','#ffb3a7'],
+['beleza','Beleza','#f4b6c8']];
+const TM=Object.fromEntries(T.map(([k,n,c])=>[k,{n,c}]));
+const EM={todos:'✨',marketing:'📣',geopolitica:'🌍',historia:'📜','cultura-pop':'🍿',musica:'🎧',cinema:'🎬',moda:'👗',comportamento:'💬',beleza:'💄'};
+
+/* Textos do blog. Para publicar um texto, adicione um item assim:
+{s:'endereco-do-texto', tema:'musica', m:5, t:'Título', d:'Linha fina',
+ b:[['O comportamento...'],['A explicação...'],['O lado da comunicação...'],['A lição...']]}
+*/
+/* Indicações da matéria sobre 11 de Setembro (também aparecem na Curadoria) */
+const MAR=[
+['tp-geracao','Ponto de Virada: Geração 11 de Setembro','Netflix, 2026','A vida de quem cresceu na sombra do atentado.'],
+['tp-guerra','Ponto de Virada: 11/9 e a Guerra ao Terror','Netflix, 2021','Cinco episódios, do nascimento da Al-Qaeda às prisões secretas.'],
+['manhunt','American Manhunt: Osama bin Laden','Netflix, 2025','A caçada de dez anos a Bin Laden em três episódios, com imagens raras e entrevistas com agentes da CIA.'],
+['refens','Reféns','HBO Max, 2022','A crise dos reféns no Irã em quatro episódios, com reféns e sequestradores contando a própria versão.'],
+['warroom','11 de Setembro: No Gabinete de Crise do Presidente','Apple TV+, 2021','O dia contado por Bush e sua equipe. Ótimo para analisar a comunicação oficial.'],
+['mauritano','O Mauritano','Prime Video, 2021','A história real de um preso de Guantánamo detido por anos sem acusação.'],
+['fahrenheit','Fahrenheit 11 de Setembro','Aluguel no Prime Video, Apple TV e YouTube, 2004','Michael Moore e o uso político dos atentados. É opinativo, então vale ver com olhar crítico.']];
+const LER=[
+['Orientalismo','Edward Said','Companhia das Letras','O clássico que explica como o Ocidente "inventou" o Oriente.','orientalismo'],
+['O vulto das torres','Lawrence Wright','Companhia das Letras','A história da Al-Qaeda até o 11 de Setembro, ganhadora do Pulitzer. Leitura com cara de thriller.','vulto-torres'],
+['Persépolis','Marjane Satrapi','Quadrinhos na Cia','A revolução iraniana vista por uma menina, em quadrinhos. Ótima porta de entrada para quem não curte livro teórico.','persepolis']];
+const tile=(n,c)=>`<span class="tile" style="--c:${c||'#f6bfd3'}" aria-hidden="true">${esc(n)}</span>`;
+const marCards=(L=MAR)=>`<div class="ind">${L.map(([i,n,o,t,c])=>`<article class="ix rv" data-obra="${slug(n)}" tabindex="0" role="link">${i?`<img src="img/${i}.jpg" alt="Pôster de ${esc(n)}" loading="lazy" decoding="async">`:tile(n,c)}<div><h4>${esc(n)}</h4><div class="meta">${esc(o)}</div><p>${esc(t)}</p></div></article>`).join('')}</div>`;
+const lerCards=()=>`<div class="ind">${LER.map(([n,a,ed,t,c])=>`<article class="ix rv" data-obra="${slug(n)}" tabindex="0" role="link"><img src="img/${c}.jpg" alt="Capa do livro ${esc(n)}" loading="lazy" decoding="async"><div><h4>${esc(n)}</h4><div class="meta">${esc(a)} · ${esc(ed)}</div><p>${esc(t)}</p></div></article>`).join('')}</div>`;
+const TL=[
+['1973','A crise do petróleo','Países árabes cortaram a venda de petróleo para os EUA em resposta ao apoio americano a Israel na Guerra do Yom Kippur. Teve fila gigante nos postos. Pela primeira vez, o americano comum sentiu no bolso um "inimigo" árabe.','#ffe27a'],
+['1978','O "Oriente" inventado','O pensador palestino-americano Edward Said lançou o livro Orientalismo. A tese: o Ocidente criou uma ideia de "Oriente" que joga povos muito diferentes no mesmo pacote, o do exótico e inferior.','#f6bfd3'],
+['1979','A crise dos reféns no Irã','Estudantes invadiram a embaixada americana em Teerã, e 52 americanos ficaram presos por 444 dias. A TV contou cada um desses dias: a ABC criou um programa noturno só sobre isso, o America Held Hostage. Detalhe: o Irã nem é árabe, mas no imaginário americano virou tudo uma coisa só.','#bfe3ec'],
+['1991','A Guerra do Golfo','EUA contra Iraque, transmitida ao vivo e em cores. O Oriente Médio entrava na sala de estar como cenário de guerra.','#b7d68e'],
+['1995','A prova dos nove','Uma bomba destruiu um prédio federal em Oklahoma City e matou 168 pessoas. A mídia e muita gente cravaram na hora: terrorismo do Oriente Médio. O autor era Timothy McVeigh, um ex-soldado americano.','#ffb3a7']];
+const fig=(src,alt,cap,cls='')=>`<figure class="ft-img rv ${cls}"><img src="img/${src}.jpg" alt="${alt}" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
+const art911=()=>`
+<div class="resumo rv"><div class="ey" style="justify-content:flex-start;margin:0 0 8px">Em 1 minuto</div><ul>${P.find(x=>x.s==='midia-eua-xenofobia').um.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<p class="abre rv">Barba comprida, turbante, sobrenome "diferente" no aeroporto. Muita gente já sentiu aquele friozinho de desconfiança sem nem saber de onde ele veio. Spoiler: ele não veio do nada. Ele foi construído, e com ajuda dos canais de comunicação.</p>
+
+<h2 class="k1 rv">O comportamento: julgar pela aparência</h2>
+<p class="rv">Todo mundo faz isso, mesmo sem querer. A gente olha para alguém e, em meio segundo, o cérebro já montou uma história. O problema é quando essa história foi escrita por outra pessoa.</p>
+${fig('vigilia','Homem ajoelhado acende velas no memorial de Balbir Singh Sodhi, à noite, cercado de flores','Vigília de 25 anos por Balbir Singh Sodhi em Mesa, Arizona, em 15/09/2026. Foto: Paige Moore / Cronkite News (CC BY-ND 4.0)','fl')}
+<p class="rv">Em 15 de setembro de 2001, quatro dias depois do ataque às Torres Gêmeas, Balbir Singh Sodhi estava plantando flores na frente do posto de gasolina dele, no Arizona. Era uma homenagem às vítimas. Um homem passou de carro e atirou cinco vezes. Balbir não era árabe. Nem muçulmano. Era um sikh indiano. O atirador viu a barba e o turbante e decidiu que ali estava o "inimigo". Quando foi preso, disse que era um patriota.</p>
+<p class="rv">O caso de Balbir parece extremo, mas o mecanismo por trás dele é o mesmo que aparece em situações bem mais banais: a olhada torta na fila do embarque, a piada no grupo da família, o comentário "só por precaução". Em todos esses casos, alguém está reagindo não à pessoa real que tem na frente, e sim a um personagem que já conhecia antes de conhecê-la. E personagem, a gente sabe, é coisa que alguém escreve.</p>
+<blockquote class="pq rv">Balbir não foi morto por quem ele era. Foi morto por uma imagem.</blockquote>
+<p class="rv">E essa imagem tinha sido implantada na nossa cabeça durante décadas, muitas vezes de forma inconsciente. Para entender como ela chegou até ali, é preciso voltar bem antes de 2001 e olhar para quem ajudou a desenhá-la: o cinema, a TV e os discursos que a gente ouviu e repetiu.</p>
+
+<h2 class="k2 rv">A explicação: o vilão já estava escalado</h2>
+<p class="rv">Antes de existir Guerra ao Terror, Hollywood já tinha feito o casting. O pesquisador Jack Shaheen assistiu a mais de mil filmes americanos e chegou a uma conclusão que dá até desconforto: por quase cem anos, o árabe das telas foi quase sempre vilão, fanático ou piada.</p>
+<div class="reel rv"><img src="img/reel-bad-arabs.jpg" alt="Capa do livro Reel Bad Arabs, de Jack G. Shaheen" loading="lazy" decoding="async"><div><div class="meta">Entenda o trocadilho</div><div class="rr"><span><b>Real</b> Arabs</span><i>→</i><span><b>Reel</b> Arabs</span></div><p>De tanto ver o "árabe de filme", o público passou a achar que ele era o árabe de verdade. Shaheen chamou isso de trocar os <em>real Arabs</em> (árabes reais) pelos <em>reel Arabs</em>, os árabes de rolo de filme. Ele estudou isso no livro e no documentário <em>Reel Bad Arabs</em>.</p></div></div>
+<p class="rv">Mas Hollywood não inventou isso sozinha. A desconfiança foi sendo empilhada, camada por camada, bem antes de 2001. Clique nos anos para ver cada camada:</p>
+<div class="tl rv" id="tl"><div class="tl-anos" role="tablist">${TL.map(([a,,,c],i)=>`<button role="tab" class="tl-a${i?'':' on'}" data-i="${i}" style="--c:${c}" aria-selected="${i?'false':'true'}">${a}</button>`).join('')}</div>
+<div class="tl-card" id="tlc"></div>
+<div class="tl-nav"><button class="pill tl-p" data-d="-1">Anterior</button><span id="tln">1 de ${TL.length}</span><button class="pill tl-p" data-d="1">Próxima camada</button></div>
+<div class="tl-moral"><span class="tag" style="background:#ffb3a7">O que a linha do tempo mostra</span><p>Oklahoma mostra que, em 1995, o roteiro já estava pronto. Aconteceu algo terrível? O culpado "só podia ser" árabe ou muçulmano.</p></div></div>
+
+<div class="duo duo-r rv"><div class="duo-t"><p>O atentado foi real, e a dor também. Quase 3 mil pessoas morreram, e o país inteiro queria respostas. O problema é que, num momento de choque coletivo, a explicação mais rápida costuma ser a que já está pronta na cabeça das pessoas. E, depois de décadas de filmes e noticiários, a imagem do "inimigo" já estava ali, só esperando um rosto.</p>
+<p>Aí veio o 11 de Setembro, e esse personagem pronto ganhou um contexto real. O governo de George W. Bush lançou a "Guerra ao Terror". As frases eram curtas, fáceis de repetir, perfeitas para a TV:</p><div class="slogans">
+<div class="sl"><span class="ao">AO VIVO</span><b>"Ou vocês estão conosco, ou estão com os terroristas."</b><p>O mundo virou um jogo de dois times.</p></div>
+<div class="sl"><span class="ao">AO VIVO</span><b>"Cruzada."</b><p>Palavra que, para o mundo islâmico, lembra guerra religiosa medieval.</p></div>
+<div class="sl"><span class="ao">AO VIVO</span><b>"Eixo do mal."</b><p>Três países resumidos numa expressão de vilão de filme.</p></div></div></div><figure class="duo-f"><div class="duo-im"><img src="img/bombeiro.jpg" alt="Bombeiro de Nova York, de costas, olha para os restos do World Trade Center" loading="lazy" decoding="async" style="object-position:50% 55%"></div><figcaption>Bombeiro olha os restos do World Trade Center, 13/09/2001. Foto: Jim Watson / Marinha dos EUA</figcaption></figure></div>
+
+<h2 class="k3 rv">O lado da comunicação: medo dá audiência</h2>
+${fig('fotografo','Fotógrafo de capacete branco registra os escombros do World Trade Center','Fotógrafo registra o resgate no World Trade Center, 21/09/2001. Foto: Michael Rieger / FEMA','fl')}
+<p class="rv">Se o governo escreveu o roteiro, a TV deu o palco. E aqui entra uma verdade meio incômoda: medo prende a atenção como nenhuma outra coisa. Quem diz isso é Jacques Wainberg, professor de comunicação da PUCRS. Na Guerra do Iraque, em 2003, os repórteres viajavam junto com as tropas americanas. Comiam, dormiam e se protegiam com os soldados. Era acesso VIP, mas com um ângulo só: o de dentro do tanque.</p>
+<p class="rv">Esse tipo de cobertura não precisa mentir para influenciar: basta mostrar sempre o mesmo lado. Quem assiste do sofá vê a guerra pelos olhos de um só personagem e, aos poucos, passa a sentir o que ele sente, inclusive o medo de quem está do outro lado.</p>
+
+<p class="rv">Junta tudo isso (slogans, cobertura 24 horas, vilão de cinema) e o resultado aparece nos números:</p>
+<div class="stats">
+<div class="st-c rv"><div class="meta">Crimes de ódio contra muçulmanos nos EUA · FBI</div>
+<div class="bar"><span>2000</span><div class="tr"><i data-w="5.8" style="--c:#bfe3ec"></i></div><b>28</b></div>
+<div class="bar"><span>2001</span><div class="tr"><i data-w="100" style="--c:#ffb3a7"></i></div><b>481</b></div>
+<p>Quase 17 vezes mais, e o número nunca voltou ao patamar de antes.</p><p class="fonte">Fonte: FBI (estatísticas de crimes de ódio), dados reunidos pelo Pew Research Center em <a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener">"25 Years After 9/11, a Portrait of Muslim Americans"</a>, pewresearch.org, set. 2026.</p></div>
+<div class="st-c rv"><div class="meta">Acham o islã a religião mais violenta · Pew Research Center</div>
+<div class="bar"><span>2002</span><div class="tr"><i data-w="25" style="--c:#bfe3ec"></i></div><b>25%</b></div>
+<div class="bar"><span>2026</span><div class="tr"><i data-w="51" style="--c:#ffb3a7"></i></div><b>51%</b></div>
+<p>Porcentagem dos americanos. Vinte e cinco anos depois, a desconfiança é maior do que logo após o atentado.</p><p class="fonte">Fonte: pesquisas do Pew Research Center (março de 2002 e 2026), publicadas em <a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener">"25 Years After 9/11, a Portrait of Muslim Americans"</a>, pewresearch.org, set. 2026.</p></div></div>
+
+${fig('marco-zero','Vista aérea do Marco Zero, em Nova York, com os escombros no centro','Vista aérea do Marco Zero, 23/09/2001. Foto: NOAA','fr')}
+<p class="rv">Quando o Pew perguntou o motivo, teve gente que respondeu só: "Lembra das Torres Gêmeas?". Ou seja, mais de duas décadas depois, a lembrança do atentado ainda funciona como justificativa para desconfiar de milhões de pessoas que não tiveram nada a ver com ele. O antropólogo Paulo Gabriel Hilu, da UFF, resume bem: com a Guerra ao Terror, "se normalizaram atitudes racistas" contra muçulmanos.</p>
+<blockquote class="pq rv">Normalizar é a palavra-chave. Quando algo passa a parecer normal, ninguém mais questiona.</blockquote>
+
+<h2 class="k4 rv">A lição: quem escreveu a história que você está contando?</h2>
+<p class="rv">A receita da Guerra ao Terror é a mesma de qualquer campanha que viraliza:</p>
+<div class="receita rv"><span>mensagem simples</span><i>+</i><span>repetida em todo lugar</span><i>+</i><span>vilão claro</span><i>+</i><span>emoção forte</span></div>
+<p class="rv">Funcionou. Só que o "produto" vendido foi a desconfiança. E, como acontece com qualquer campanha bem-sucedida, a mensagem continuou circulando muito depois de o público esquecer quem a criou.</p>
+<div class="licoes">
+<div class="lc rv" style="--c:#f6bfd3"><div class="meta">Na vida</div><p>Quando bater aquele julgamento automático sobre alguém, vale a pergunta: <b>isso é meu ou eu aprendi com a série, o filme ou o feed?</b></p></div>
+<div class="lc rv" style="--c:#bfe3ec"><div class="meta">No trabalho</div><p>Toda vez que uma marca, um post ou uma campanha escolhe quem é o vilão e quem é o herói, está ensinando o público a enxergar o mundo de um jeito. E, como mostra a história de Balbir, <b>essa escolha pode custar caro para quem nunca esteve no roteiro.</b></p></div></div>
+
+<h2 class="k5 rv">Para fechar: comunicação nunca é neutra</h2>
+<p class="rv">Olhando tudo junto, fica claro que nenhum filme, manchete ou discurso sozinho criou a desconfiança contra muçulmanos. Foi a soma. Hollywood escalou o vilão, a TV transformou crises distantes em capítulos diários dentro de casa, o governo entregou frases fáceis de repetir e a cobertura 24 horas garantiu que ninguém saísse do roteiro. Cada canal reforçou o outro, e a repetição fez o resto: quando a mesma imagem aparece em todo lugar, ela deixa de parecer opinião e passa a parecer fato.</p>
+<p class="rv">É por isso que comunicação nunca é só transmitir informação. Ela escolhe o que mostrar, de que ângulo, com qual trilha sonora e quem fica com o papel de herói ou de vilão. Essas escolhas, repetidas ao longo de décadas, moldaram o jeito como milhões de pessoas enxergam um grupo inteiro. Aquele friozinho no aeroporto, lá do começo deste texto, não é instinto: é aprendizado.</p>
+<p class="rv">E a boa notícia está justamente aí. Se a forma de enxergar o outro foi aprendida, ela também pode ser questionada. Hoje todo mundo comunica: marcas, influenciadores, jornalistas e cada um de nós quando posta, comenta ou compartilha. Antes de repetir uma imagem pronta, vale perguntar quem a criou, para quê e quem fica de fora dela. Balbir Singh Sodhi pagou o preço de uma história que outras pessoas escreveram. Entender como essas histórias são construídas é o primeiro passo para não repetir o roteiro.</p>
+<section class="extras">
+<h3 class="xt rv">Pra maratonar</h3>${marCards()}
+<h3 class="xt rv">Pra ler</h3>${lerCards()}
+<details class="dt rv" id="aprofundar" open><summary>Pra se aprofundar (tudo em português)</summary>
+<h4>Antes de 2001: de onde vem a imagem</h4><ul>
+<li><a href="https://www.companhiadasletras.com.br/livro/9788535910452/orientalismo" target="_blank" rel="noopener">Orientalismo: o Oriente como invenção do Ocidente, de Edward Said</a> <span class="src">(Companhia das Letras)</span></li>
+<li><a href="https://e-revista.unioeste.br/index.php/temposhistoricos/article/download/18521/13090/74184" target="_blank" rel="noopener">Resenha de Reel Bad Arabs, sobre os vilões árabes de Hollywood</a> <span class="src">(Revista Tempos Históricos, Unioeste · PDF)</span></li>
+<li><a href="https://diplomatique.org.br/a-crise-que-prolongou-a-era-do-petroleo/" target="_blank" rel="noopener">Choque de 1973: a crise que prolongou a era do petróleo</a> <span class="src">(Le Monde Diplomatique Brasil)</span></li>
+<li><a href="https://istoe.com.br/ha-40-anos-teve-inicio-a-longa-crise-dos-refens-americanos-no-ira" target="_blank" rel="noopener">Há 40 anos teve início a longa crise dos reféns americanos no Irã</a> <span class="src">(IstoÉ)</span></li>
+<li><a href="https://www.brasildefato.com.br/2021/02/26/kuwait-1991-30-anos-da-primeira-guerra-televisionada/" target="_blank" rel="noopener">Kuwait 1991: 30 anos da "primeira guerra televisionada"</a> <span class="src">(Brasil de Fato)</span></li>
+<li><a href="https://exame.com/mundo/eua-lembram-20-anos-do-atentado-de-oklahoma/" target="_blank" rel="noopener">EUA lembram 20 anos do atentado de Oklahoma</a> <span class="src">(Exame)</span></li></ul>
+<h4>Depois do 11 de Setembro: discurso, mídia e consequências</h4><ul>
+<li><a href="https://www.bresserpereira.org.br/terceiros/TerrorWTC/Bush-Set21-Discurso.PDF" target="_blank" rel="noopener">Tradução do discurso de Bush ao Congresso em 20/09/2001</a> <span class="src">(publicada pela Folha de S.Paulo · PDF)</span></li>
+<li><a href="https://diplomatique.org.br/leis-patrioticas/" target="_blank" rel="noopener">Leis "patrióticas": as prisões de muçulmanos nos EUA</a> <span class="src">(Le Monde Diplomatique Brasil)</span></li>
+<li><a href="https://exame.com/mundo/eua-vao-investigar-crimes-contra-sikhs-hindus-e-arabes/" target="_blank" rel="noopener">EUA vão investigar crimes contra sikhs, hindus e árabes</a> <span class="src">(Exame)</span></li>
+<li><a href="https://www.terra.com.br/noticias/mundo/estados-unidos/midia-e-o-oxigenio-para-o-terrorismo-defendem-especialistas,238887f9ea2ea310VgnCLD200000bbcceb0aRCRD.html" target="_blank" rel="noopener">Mídia é o oxigênio para o terrorismo, defendem especialistas</a> <span class="src">(Terra)</span></li>
+<li><a href="https://revista.fumec.br/index.php/mediacao/article/view/227/224" target="_blank" rel="noopener">Jornalistas "encaixados" nas tropas na Guerra do Iraque</a> <span class="src">(Revista Mediação, Fumec)</span></li>
+<li><a href="https://www.cnnbrasil.com.br/internacional/xenofobia-contra-muculmanos-e-consequencia-da-guerra-ao-terror-diz-antropologo/" target="_blank" rel="noopener">Xenofobia contra muçulmanos é consequência da Guerra ao Terror, diz antropólogo</a> <span class="src">(CNN Brasil)</span></li>
+<li><a href="https://www.jornaldocomercio.com/internacional/2026/09/1263098-apos-11-de-setembro-polarizacao-sobre-o-islamismo-aumenta-na-sociedade-americana.html" target="_blank" rel="noopener">Após 11 de Setembro, polarização sobre o islamismo aumenta na sociedade americana</a> <span class="src">(Jornal do Comércio, sobre a pesquisa Pew de 2026)</span></li>
+<li><a href="https://revistas.pucsp.br/index.php/rever/article/view/62657" target="_blank" rel="noopener">O protagonismo da mídia na construção de estereótipos sobre árabes e muçulmanos</a> <span class="src">(Revista REVER, PUC-SP)</span></li></ul></details>
+<details class="dt rv"><summary>Fontes</summary><ul>
+<li><a href="https://www.arquivo.bocc.ubi.pt/pag/azevedo-carlos-comunicacao-armas-guerra.pdf" target="_blank" rel="noopener">Carlos Azevedo: "Meios de comunicação como armas de guerra"</a> <span class="src">(texto publicado no Observatório da Imprensa em 2001 · PDF na Biblioteca Online de Ciências da Comunicação)</span></li>
+<li><a href="https://www.cnnbrasil.com.br/internacional/xenofobia-contra-muculmanos-e-consequencia-da-guerra-ao-terror-diz-antropologo/" target="_blank" rel="noopener">Entrevista com Paulo Gabriel Hilu (UFF)</a> <span class="src">(CNN Brasil)</span></li>
+<li><a href="https://www.terra.com.br/noticias/mundo/estados-unidos/midia-e-o-oxigenio-para-o-terrorismo-defendem-especialistas,238887f9ea2ea310VgnCLD200000bbcceb0aRCRD.html" target="_blank" rel="noopener">"Mídia é o oxigênio para o terrorismo", com Adam Lockyer, Jacques Wainberg e David L. Altheide</a> <span class="src">(Terra)</span></li>
+<li><a href="https://e-revista.unioeste.br/index.php/temposhistoricos/article/download/18521/13090/74184" target="_blank" rel="noopener">Resenha de Reel Bad Arabs, de Jack Shaheen</a> <span class="src">(Unioeste · PDF)</span></li>
+<li><a href="https://imes.elliott.gwu.edu/app/uploads/2023/04/Reel-Bad-Arabs-How-Hollywood-Vilifies-a-People.pdf" target="_blank" rel="noopener">Jack Shaheen, "Reel Bad Arabs: How Hollywood Vilifies a People"</a> <span class="src">(artigo de 2003, em inglês · PDF)</span></li>
+<li><a href="https://imes.elliott.gwu.edu/app/uploads/2021/06/alsultany-arabs-and-muslims-in-the-media.pdf" target="_blank" rel="noopener">Evelyn Alsultany, "Arabs and Muslims in the Media after 9/11"</a> <span class="src">(em inglês · PDF)</span></li>
+<li><a href="https://www.pewresearch.org/religion/2026/09/03/25-years-after-9-11-a-portrait-of-muslim-americans/" target="_blank" rel="noopener">"25 Years After 9/11, a Portrait of Muslim Americans"</a> <span class="src">(Pew Research Center, 2026, em inglês)</span></li>
+<li><a href="https://www.hrw.org/reports/pdfs/u/us/usa1102.pdf" target="_blank" rel="noopener">Relatório "We Are Not the Enemy"</a> <span class="src">(Human Rights Watch, 2002, em inglês · PDF)</span></li>
+<li><a href="https://www.migrationpolicy.org/article/special-registration-program" target="_blank" rel="noopener">O programa de registro especial (Special Registration)</a> <span class="src">(Migration Policy Institute, em inglês)</span></li>
+<li><a href="https://cronkitenews.azpbs.org/2026/09/16/balbir-singh-sodhi-25th-anniversary-vigil/" target="_blank" rel="noopener">O caso Balbir Singh Sodhi, 25 anos depois</a> <span class="src">(Cronkite News, em inglês)</span></li>
+<li><a href="https://revistas.pucsp.br/index.php/rever/article/view/62657" target="_blank" rel="noopener">Mídia e estereótipos sobre árabes e muçulmanos</a> <span class="src">(REVER, PUC-SP)</span></li></ul></details>
+</section>`;
+
+
+/* ===== Matéria 2: O efeito Kardashian ===== */
+const MAR2=[
+['kuwtk-s1','Keeping Up with the Kardashians','E!, 2007 a 2021','O reality que começou tudo: 20 temporadas em que o público viu cada irmã criar o seu estilo.','#f6bfd3'],
+['the-kardashians','The Kardashians','Disney+, desde 2022','O reality atual da família. Dá para ver os negócios aparecendo no meio da rotina.','#f6bfd3'],
+['fyre','Fyre Festival: Fiasco no Caribe','Netflix, 2019','O festival de luxo vendido por modelos e influenciadoras no Instagram que nunca aconteceu. Ótimo para ver o poder de um post.','#bfe3ec'],
+['fake-famous','Fake Famous','HBO, 2021','Um jornalista tenta transformar três pessoas comuns em influenciadores comprando seguidores.','#ffe27a']];
+const STORIES=[
+['A fama veio antes do produto','Kim Kardashian já aparecia ao lado de Paris Hilton nos anos 2000. A partir de 2007, o reality Keeping Up with the Kardashians mostrou a família por 20 temporadas.','#f6bfd3'],
+['Cada irmã criou seu estilo, e cada estilo virou marca','SKIMS, Kylie Cosmetics, Good American, 818 Tequila e Lemme nasceram de visuais e rotinas que o público já conhecia da TV e do Instagram.','#bfe3ec'],
+['O desejo chegou antes do lançamento','Em 2015, os primeiros 15 mil Lip Kits da Kylie esgotaram em menos de um minuto, porque quem acompanhava já queria aquela boca antes de o batom existir.','#ffe27a'],
+['A gente compra pertencimento','Um estudo de 2003 mostra que as marcas usadas pelos grupos que admiramos passam a fazer parte da imagem que temos de nós mesmos.','#d9c8f5'],
+['No feed, a gente participa','O reality só mostrava; as redes deixam a gente recriar o look, postar e puxar a tendência. O Brasil tem mais de 500 mil influenciadores com mais de 10 mil seguidores no Instagram.','#b7d68e']];
+const MARCAS=[
+{n:'Kylie Cosmetics',quem:'Kylie Jenner',ph:'mk-kylie',pos:'50% 30%',ano:2015,logo:'logo-kylie',img:'lipkit',c:'#f6bfd3',t:'Nasceu do Lip Kit: batom líquido + lápis, vendidos como "a boca da Kylie". Em 2019, a Coty pagou US$ 600 milhões por 51% da empresa, avaliada em cerca de US$ 1,2 bilhão.',cred:'Foto: divulgação/Kylie Cosmetics'},
+{n:'Good American',quem:'Khloé Kardashian',ph:'mk-khloe',pos:'60% 10%',img:'mk-khloe',cred:'Imagem: reprodução',ano:2016,c:'#bfe3ec',t:'Jeans em muitos tamanhos, a partir do estilo e do discurso de corpo que o público já acompanhava na TV.'},
+{n:'SKIMS',quem:'Kim Kardashian',ph:'mk-kim',pos:'50% 12%',ano:2019,logo:'logo-skims',img:'kim-skims',c:'#d8c9b8',t:'Peças justas em tons de pele. A estética "segunda pele" que a Kim usava virou linha de produtos.',cred:'Foto: divulgação/SKIMS'},
+{n:'818 Tequila',quem:'Kendall Jenner',ph:'mk-kendall',pos:'50% 62%',ano:2021,logo:'logo-818',img:'kendall-taxi',c:'#b7d68e',t:'Em vez de um visual, uma cena: viagens, festas e dias de sol. A marca vende a vibe de quem estaria ali.',cred:'Foto: divulgação/818 Tequila'},
+{n:'Lemme',quem:'Kourtney Kardashian',ph:'mk-kourtney',pos:'50% 30%',img:'mk-kourtney',cred:'Imagem: reprodução',ano:2022,c:'#ffe27a',t:'O bem-estar do site Poosh virou gomas de vitamina. A rotina "saudável" que ela mostrava virou produto.'}];
+const FEED=[
+['café','Um café bonito numa manhã calma','café especial, caneca e máquina','uma vida sem pressa','#e9d7c3'],
+['treino','Uma academia cheia de luz','legging, suplemento e app de treino','disciplina e um corpo "perfeito"','#c4efd9'],
+['viagem','Uma piscina num hotel lindo','hotel, mala e passagem','liberdade e uma vida de férias','#bfe3ec'],
+['skin','Uma pele sem nenhum poro','sérum, ácido e rotina de 10 passos','ser bonita sem esforço','#fbe1ea'],
+['look','O look do dia no espelho','a roupa e o acessório da semana','estar por dentro do que é tendência','#d9c8f5'],
+['casa','Um apartamento minimalista','decoração neutra e organizadores','uma vida em ordem','#f3efe6']];
+const KK_URL={
+yahoo:'https://www.yahoo.com/lifestyle/timeline-kylie-jenner-beauty-brand-170120073.html',
+observador:'https://observador.pt/2015/12/02/quer-ter-os-labios-de-kylie-jenner-siga-estas-dicas/',
+forbes:'https://forbes.com.br/negocios/2019/11/kylie-jenner-vende-51-de-sua-empresa-por-us-600-milhoes/',
+nielsen:'https://www.em.com.br/app/colunistas/amauri-segalla/2022/06/10/interna_amauri_segalla,1372382/brasil-e-o-pais-dos-influenciadores-mostra-estudo-da-nielsen.shtml',
+mm:'https://meioemensagem.com.br/marketing/influencia-80-dos-consumidores-compram-produtos-sugeridos-por-creators',
+tns:'https://www.em.com.br/mundo-corporativo/2026/11/7541428-the-new-standard-lanca-estudo-sobre-influencia-latam.html',
+escalas:'https://scholars.duke.edu/publication/760812',
+paris:'https://www.bemparana.com.br/televisao-e-gente/paris-hilton-se-transforma-em-kim-kardashian-paracampanha/',
+fyre:'https://www.omelete.com.br/filmes/criticas/fyre',
+fyrek:'https://www.yahoo.com/lifestyle/kendall-jenner-paying-90-000-214500655.html',
+fake:'https://www.tecmundo.com.br/minha-serie/210876-fake-famous-documentario-hbo-expoe-vidas-falsas-influenciadores.htm'};
+const lk=(u,t,src)=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a> <span class="src">(${src})</span></li>`;
+const fnt=(t)=>`<p class="fonte">${t}</p>`;
+const artKK=()=>`
+<div class="resumo rv"><div class="ey" style="justify-content:flex-start;margin:0 0 8px">Em 1 minuto</div><ul>${P.find(x=>x.s==='efeito-kardashian').um.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+
+<h2 class="k1 rv">O comportamento: por que compramos?</h2>
+<div class="duo rv"><figure class="duo-f"><div class="duo-im"><img src="img/lipkit.jpg" alt="Mão com unhas compridas segurando a caixa rosa do Lip Kit da Kylie, com o desenho de uma boca" loading="lazy" decoding="async" style="object-position:50% 40%"></div><figcaption>Lip Kit da Kylie Cosmetics. Foto: divulgação/Kylie Cosmetics</figcaption></figure>
+<div class="duo-t"><p>Você está rolando o feed, para num vídeo de "como fazer a boca da Kylie" e salva para testar depois. Na semana seguinte aparece um tutorial de cabelo rosa, depois uma unha cheia de pedrinhas, depois alguém mostrando como a cor ficou em três tons de pele diferentes. Ninguém te mandou comprar nada, mas, quando você percebe, já está pesquisando o lápis certo para contornar o lábio.</p>
+<p>Em 30 de novembro de 2015, Kylie Jenner, então com 18 anos, colocou à venda o primeiro Lip Kit, um conjunto de batom líquido e lápis em três cores. Os primeiros 15 mil kits acabaram em menos de um minuto e o site saiu do ar. Quem não conseguiu comprar passou a pagar bem mais caro em sites de revenda.</p></div></div>
+<p class="rv">O que esgotou ali não foi só um batom. Foi a chance de chegar um pouco mais perto de um visual que milhões de pessoas já conheciam de cor, de tanto ver na TV e no Instagram. O produto chegou por último. O desejo já estava pronto.</p>
+${fnt(`Fonte: linha do tempo da Kylie Cosmetics publicada pela WWD (<a href="${KK_URL.yahoo}" target="_blank" rel="noopener">via Yahoo, em inglês</a>) e <a href="${KK_URL.observador}" target="_blank" rel="noopener">Observador</a>.`)}
+
+<h2 class="k2 rv">A explicação: do reality à vitrine</h2>
+<div class="duo duo-r rv"><div class="duo-t"><p>A vida das socialites já era notícia muito antes do Instagram. Nos anos 2000, as revistas de celebridades acompanhavam os looks, as festas e as amizades de nomes como Paris Hilton. Kim Kardashian estava nesse circuito: era amiga de Paris, organizava o closet dela e chegou a aparecer no reality The Simple Life, estrelado por Paris em 2003. A curiosidade sobre aquele mundo já existia. Faltava alguém transformar isso em programa.</p></div><figure class="duo-f"><div class="duo-im"><img src="img/kim-paris.jpg" alt="Kim Kardashian e Paris Hilton lado a lado, nos anos 2000" loading="lazy" decoding="async" style="object-position:55% 30%"></div><figcaption>Kim Kardashian e Paris Hilton nos anos 2000. Foto: John Stanton/Getty Images</figcaption></figure></div>
+<div class="duo rv"><figure class="duo-f"><div class="duo-im"><img src="img/kuwtk-s1.jpg" alt="Pôster da primeira temporada de Keeping Up with the Kardashians, com a família posando num jardim" loading="lazy" decoding="async" style="object-position:50% 10%"></div><figcaption>Pôster da 1ª temporada de Keeping Up with the Kardashians. Imagem: divulgação/E!</figcaption></figure><div class="duo-t"><p>Foi o que aconteceu em outubro de 2007, quando o canal E! estreou Keeping Up with the Kardashians. Foram 20 temporadas, até 2021, e no meio de brigas, viagens e bastidores o público viu mudar o cabelo, a maquiagem e as roupas de cada irmã. Aos poucos, cada uma ficou conhecida por um estilo próprio. E cada estilo virou marca.</p><p>A Kylie Cosmetics nasceu do Lip Kit em 2015. Khloé lançou a Good American em 2016, com jeans em muitos tamanhos. Kim criou a SKIMS em 2019, com peças justas em tons de pele. Kendall lançou a 818 Tequila em 2021, e Kourtney levou o bem-estar do site Poosh para as gomas de vitamina da Lemme, em 2022.</p></div></div>
+
+<div class="shelf rv"><div class="shelf-hd"><div class="meta">A prateleira da família</div><p>Toque em cada caixa para ver de qual estilo a marca nasceu.</p></div>
+<div class="shelf-row">${MARCAS.map((m,i)=>`<button class="box" data-m="${i}" style="--c:${m.c}"><span class="box-ano">${m.ano}</span>${m.logo?`<img src="img/${m.logo}.png" alt="${esc(m.n)}">`:`<b>${esc(m.n)}</b>`}<img class="box-ph" src="img/${m.ph}.jpg" alt="${esc(m.quem)}" loading="lazy" decoding="async" style="object-position:${m.pos||'50% 20%'}"></button>`).join('')}</div><div class="shelf-wood"></div></div>
+<div class="bign rv"><div><span class="bn" data-to="1.2">US$ 1,2 B</span></div><p>O negócio ficou tão grande que, em 2019, a gigante de cosméticos Coty pagou US$ 600 milhões por 51% da empresa da Kylie, o que avaliou a marca em cerca de US$ 1,2 bilhão. Tudo isso começou com um batom vendido para quem já queria a boca da Kylie.</p>${fnt(`Fonte: <a href="${KK_URL.forbes}" target="_blank" rel="noopener">Forbes Brasil</a>, 18/11/2019.`)}</div>
+
+<h2 class="k3 rv">O lado da comunicação: quero ser igual a elas!</h2>
+<p class="rv">Se você comparar as campanhas, dá para ver duas formas de vender a mesma ideia. O Lip Kit mostra um visual que dá vontade de recriar: a boca da Kylie, agora num kit que cabe na sua bolsa. Já a 818 mostra uma cena da qual dá vontade de fazer parte. Num caso você compra a aparência, no outro compra a vibe. Nos dois, a campanha ajuda a gente a se imaginar vivendo um pedacinho daquele estilo de vida. No marketing, isso tem nome: consumo simbólico, quando o produto vale também pelo que ele diz sobre quem usa.</p>
+<div class="vs rv"><figure class="pola" style="--r:-2deg"><img src="img/kylie-pincel.jpg" alt="Kylie Jenner passando blush com um pincel, sobre fundo rosa" decoding="async"><figcaption><b>Você compra a aparência</b><span>Foto: divulgação/Kylie Cosmetics</span></figcaption></figure><div class="vs-x">×</div><figure class="pola" style="--r:2deg"><img src="img/kendall-818.jpg" alt="Kendall Jenner segurando uma bandeja de doses de tequila com limão, com caixas da 818 ao fundo" loading="lazy" decoding="async"><figcaption><b>Você compra a vibe</b><span>Foto: divulgação/818 Tequila</span></figcaption></figure></div>
+<p class="rv">A pesquisa de marketing ajuda a entender por que isso funciona. Em 2003, os pesquisadores Jennifer Escalas e James Bettman publicaram dois estudos sobre como as marcas viram parte da nossa identidade. Eles mostraram que as marcas usadas pelos grupos de que fazemos parte, ou dos quais queremos fazer parte, passam a se ligar à imagem que temos de nós mesmos. Quando a ideia é confirmar quem já somos, pesam mais as marcas do nosso grupo. Quando a ideia é melhorar essa imagem, pesam mais as marcas do grupo que a gente admira. As Kardashians são, para muita gente, esse grupo admirado.</p>
+${fnt(`Fonte: Escalas e Bettman, "You Are What They Eat", <a href="${KK_URL.escalas}" target="_blank" rel="noopener">Journal of Consumer Psychology, 2003</a> (em inglês).`)}
+<p class="rv">E aí entra o feed. O reality só mostrava; as redes deixam a gente participar. Seguidoras testam a cor do batom, mostram o resultado em diferentes tons de pele, recriam o cabelo colorido ou a unha cheia de pedrinhas com o que têm em casa e postam o resultado. Cada versão puxa outra, e o look vira tendência. No Brasil, esse ecossistema é gigante: são mais de 500 mil influenciadores com mais de 10 mil seguidores só no Instagram, segundo a Nielsen. Ou seja, não são só as Kardashians que vendem estilo de vida. Todo perfil que a gente segue está, de algum jeito, mostrando quem vale a pena ser.</p>
+<div class="chipsn rv">
+<div class="cn" style="--c:#f6bfd3"><b>+500 mil</b><span>influenciadores no Brasil com mais de 10 mil seguidores no Instagram</span>${fnt(`Fonte: Nielsen, via <a href="${KK_URL.nielsen}" target="_blank" rel="noopener">Estado de Minas</a>, 2022.`)}</div>
+<div class="cn" style="--c:#bfe3ec"><b>80%</b><span>dos consumidores dizem já ter comprado algo indicado por criadores de conteúdo</span>${fnt(`Fonte: YouPix e Nielsen, via <a href="${KK_URL.mm}" target="_blank" rel="noopener">Meio & Mensagem</a>, 2025.`)}</div>
+<div class="cn" style="--c:#ffe27a"><b>65%</b><span>dos internautas brasileiros ouvidos já compraram após a recomendação de um influenciador</span>${fnt(`Fonte: Opinion Box e Influency.me, reunidos pela The New Standard, via <a href="${KK_URL.tns}" target="_blank" rel="noopener">Estado de Minas</a>, nov. 2026.`)}</div></div>
+
+<p class="rv">O poder de um único post já foi parar até na Justiça. Em 2017, Kendall Jenner anunciou no Instagram o Fyre Festival, um festival de luxo nas Bahamas que nunca aconteceu de verdade: quem chegou à ilha encontrou barracas improvisadas e sanduíches de queijo em caixinhas de isopor. Segundo documentos do processo, ela recebeu US$ 250 mil por aquele post, que não avisava que era publicidade. Em 2020, Kendall fez um acordo e pagou US$ 90 mil. O caso virou exemplo de por que a publi precisa ser sinalizada: quando o convite vem de alguém que a gente admira, quase ninguém percebe que está vendo um anúncio.</p>
+${fnt(`Fonte: documentos judiciais citados pela InStyle, <a href="${KK_URL.fyrek}" target="_blank" rel="noopener">via Yahoo</a> (em inglês), 2020.`)}
+<div class="feedbox rv" id="feedbox"><div class="fb-l"><div class="nota"><span class="nota-fita"></span><h3>O que cada post está te vendendo?</h3><p>Toque nos posts deste feed de mentirinha. Cada um vira e mostra o que está à venda e o estilo de vida que vem junto.</p><p class="fb-c" id="fbc">0 de 6 posts revelados</p></div><svg class="seta" viewBox="0 0 120 60" aria-hidden="true"><path d="M4 40 C 30 6, 70 4, 104 26" fill="none" stroke="#2a2a2a" stroke-width="2.2" stroke-linecap="round"/><path d="M92 16 L106 27 L90 33" fill="none" stroke="#2a2a2a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="phone"><div class="ph-notch"></div><div class="ph-status"><span>9:41</span><span>▮▮▮ ◔</span></div><div class="ph-top"><span class="ph-av">ep</span><div><b>empauta</b><small>Seu feed</small></div><span class="ph-dots">•••</span></div><div class="ph-grid">${FEED.map(([k,cena,vende,promete,c],i)=>`<button class="post" data-p="${i}" style="--c:${c}" aria-label="Post: ${esc(cena)}"><span class="post-in"><span class="post-f"><span class="post-e" aria-hidden="true">${['☕','🏋️‍♀️','🏝️','🧴','👗','🛋️'][i]}</span><small>${esc(cena)}</small><i>♡ 12,4 mil</i></span><span class="post-b"><small>Vende</small><b>${esc(vende)}</b><small>Promete</small><b>${esc(promete)}</b></span></span></button>`).join('')}</div><div class="ph-bar"><span>⌂</span><span>⌕</span><span>⊕</span><span>♡</span><span class="ph-me"></span></div></div></div>
+
+
+<h2 class="k4 rv">A lição: o que vem junto com o produto?</h2>
+<p class="rv">Antes de comprar, vale separar o produto da promessa que vem junto com ele.</p>
+<div class="licoes">
+<div class="lc rv" style="--c:#f6bfd3"><div class="meta">Na vida</div><p>Na próxima vez que der vontade de comprar algo que apareceu no feed, pergunte: <b>eu quero o produto ou o estilo de vida que vem com ele?</b></p></div>
+<div class="lc rv" style="--c:#bfe3ec"><div class="meta">No trabalho</div><p>Quem cria conteúdo ou cuida de uma marca vende mais do que um item: vende pertencimento. <b>Deixar claro quando é publi é o que mantém a confiança do público.</b></p></div></div>
+
+<h2 class="k5 rv">Para fechar: e aí, o que o seu feed está te vendendo?</h2>
+<p class="rv">Faz um teste: abre o Instagram ou o TikTok agora e rola só um minuto. Repara menos nos produtos e mais nas cenas. É um café bonito numa manhã calma? Uma academia cheia de luz? Uma viagem, uma pele perfeita, um apartamento minimalista? Cada um desses posts está te mostrando um jeito de viver e, quase sempre, tem algo à venda escondido no cantinho da foto.</p>
+<p class="rv">O caso das Kardashians mostra que o produto é só a última etapa de uma história que começou muito antes, em revistas, em episódios de reality e em milhares de posts. Para o marketing, o recado é claro: as marcas que mais vendem hoje não começam pelo produto, mas pela comunidade, pelo estilo de vida e pelas pessoas que o público já admira. Primeiro vem a audiência, depois o desejo e só no fim o lançamento. Quem trabalha com marca precisa saber contar essa história com transparência. E quem está do outro lado da tela ganha ao entendê-la: fica mais fácil escolher o batom porque gostou da cor, e não porque ele prometeu um lugar num grupo. Comunicação boa é a que faz a gente desejar alguma coisa. Olhar crítico é saber de onde veio esse desejo.</p>
+
+<section class="extras">
+<h3 class="xt rv">Pra maratonar</h3>${marCards(MAR2)}
+<details class="dt rv" id="aprofundar" open><summary>Pra se aprofundar</summary><ul>
+${lk(KK_URL.forbes,'Kylie Jenner vende 51% de sua empresa por US$ 600 milhões','Forbes Brasil')}
+${lk(KK_URL.observador,'Quer ter os lábios de Kylie Jenner?','Observador, português de Portugal')}
+${lk(KK_URL.paris,'Paris Hilton se transforma em Kim Kardashian para campanha','Folhapress via Bem Paraná, sobre quando Kim era assistente de Paris')}
+${lk(KK_URL.nielsen,'Brasil é o país dos influenciadores, mostra estudo da Nielsen','Estado de Minas')}
+${lk(KK_URL.mm,'Influência: 80% dos consumidores compram produtos sugeridos por creators','Meio & Mensagem')}
+${lk(KK_URL.tns,'The New Standard lança estudo sobre influência LATAM','Estado de Minas')}
+${lk(KK_URL.fyre,'Crítica de Fyre: o festival que virou fiasco','Omelete')}
+${lk(KK_URL.fake,'Fake Famous: documentário da HBO expõe vidas falsas de influenciadores','TecMundo')}</ul></details>
+<details class="dt rv"><summary>Fontes</summary><ul>
+${lk(KK_URL.escalas,'Escalas, J. E.; Bettman, J. R. (2003). You Are What They Eat: The Influence of Reference Groups on Consumers\' Connections to Brands','Journal of Consumer Psychology, 13(3), em inglês')}
+${lk(KK_URL.yahoo,'A Timeline of Kylie Jenner\'s Beauty Brand','WWD via Yahoo, em inglês')}
+${lk(KK_URL.forbes,'Venda da Kylie Cosmetics para a Coty','Forbes Brasil, 18/11/2019')}
+${lk(KK_URL.nielsen,'Estudo da Nielsen sobre influenciadores','Estado de Minas, 10/06/2022')}
+${lk(KK_URL.tns,'Estudo da The New Standard','Estado de Minas, nov. 2026')}
+${lk(KK_URL.mm,'Pesquisa YouPix e Nielsen','Meio & Mensagem, 18/02/2025')}
+${lk(KK_URL.paris,'Kim Kardashian e Paris Hilton nos anos 2000','Folhapress via Bem Paraná')}
+${lk(KK_URL.fyrek,'Kendall Jenner Will Pay $90,000 for Her Involvement With Fyre Festival','InStyle via Yahoo, em inglês')}
+<li>Datas de lançamento das marcas: Good American (2016), SKIMS (2019), 818 Tequila (2021) e Lemme (2022), conforme os sites e a imprensa das próprias marcas.</li>
+<li>Carrossel original de Bruna Fernandes.</li></ul></details>
+</section>
+<div class="modal" id="modal" hidden><div class="modal-bg" data-close="1"></div><div class="modal-c" role="dialog" aria-modal="true" aria-labelledby="mt"><button class="modal-x" data-close="1" aria-label="Fechar">×</button><div id="mc"></div></div></div>`;
+
+/* interações da matéria 2 */
+function realcarKK(){
+  const modal=document.getElementById('modal');const mc=document.getElementById('mc');if(modal){
+  const abrir=m=>{mc.innerHTML=`${m.img?`<figure><img src="img/${m.img}.jpg" alt="Imagem da marca ${esc(m.n)}"><figcaption>${esc(m.cred||'')}</figcaption></figure>`:''}<div class="mc-t" style="--c:${m.c}"><div class="meta">${m.ano} · ${esc(m.quem)}</div><h3 id="mt">${esc(m.n)}</h3><p>${esc(m.t)}</p></div>`;modal.hidden=false;requestAnimationFrame(()=>modal.classList.add('on'));modal.querySelector('.modal-x').focus()};
+  const fechar=()=>{modal.classList.remove('on');setTimeout(()=>modal.hidden=true,300)};
+  document.querySelectorAll('.box').forEach(b=>b.addEventListener('click',()=>abrir(MARCAS[+b.dataset.m])));
+  modal.addEventListener('click',e=>{if(e.target.closest('[data-close]'))fechar()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)fechar()});}
+  const bn=document.querySelector('.bn');
+  if(bn){const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.disconnect();const to=1.2,s=performance.now(),D=reduce?10:1800;const f=now=>{const p=Math.min(1,(now-s)/D),e=1-Math.pow(1-p,3);bn.textContent='US$ '+(to*e).toFixed(1).replace('.',',')+' B';if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});io.observe(bn)}
+  const vistos=new Set();
+  document.querySelectorAll('.post').forEach(p=>p.addEventListener('click',()=>{p.classList.toggle('flip');vistos.add(p.dataset.p);document.getElementById('fbc').textContent=vistos.size===6?'Você revelou os 6 posts. Percebeu o padrão?':vistos.size+' de 6 posts revelados'}));
+}
+
+const P=[{s:'efeito-kardashian',tema:'marketing',tema2:'cultura-pop',m:8,data:'3 de dez. de 2026',img:'kim-skims',
+t:'O efeito Kardashians: o que o seu feed está te vendendo?',
+linha:'Como um reality virou uma fábrica de marcas e por que, no feed, a gente compra pertencimento junto com o produto.',
+um:STORIES.map(([h,x])=>h+'. '+x),
+d:'Do reality ao Lip Kit que esgotou em menos de um minuto: como a família transformou estilo de vida em produto, e o que isso diz sobre o que você consome e sobre quem você é.',
+capa:()=>`<div class="mood rv" aria-label="Moodboard com imagens das marcas da família"><figure class="pola" style="--r:-5deg"><img src="img/kuwtk-s6.jpg" alt="Pôster da 6ª temporada de Keeping Up with the Kardashians"><figcaption><b>o reality</b><span>Imagem: divulgação/E!</span></figcaption></figure><figure class="pola big" style="--r:1.5deg"><img src="img/kim-skims.jpg" alt="Kim Kardashian sorrindo dentro de uma loja da SKIMS, com araras de roupas em tons de pele"><figcaption><b>a vitrine</b><span>Foto: divulgação/SKIMS</span></figcaption></figure><figure class="pola" style="--r:4deg"><img src="img/kendall-taxi.jpg" alt="Kendall Jenner sorrindo ao lado de um táxi amarelo com a marca 818 Tequila"><figcaption><b>a vibe</b><span>Foto: divulgação/818 Tequila</span></figcaption></figure><span class="fita a"></span><span class="fita b"></span></div>`,
+html:artKK,js:realcarKK},
+{s:'midia-eua-xenofobia',tema:'geopolitica',tema2:'historia',m:9,data:'2 de dez. de 2026',img:'torres',
+t:'Como a mídia dos EUA colaborou para a xenofobia contra muçulmanos',
+linha:'Como décadas de filmes, TV e slogans construíram a desconfiança contra muçulmanos nos EUA, e o que isso ensina sobre comunicação.',
+um:['Em 2001, Balbir Singh Sodhi, um sikh indiano, foi assassinado nos EUA por "parecer" o inimigo. Ele não era árabe nem muçulmano: foi morto por uma imagem.',
+'Essa imagem levou décadas para ser construída. Hollywood escalou o árabe como vilão, e crises transmitidas pela TV, como a do petróleo, a dos reféns no Irã e a Guerra do Golfo, reforçaram o estereótipo.',
+'Depois do 11 de Setembro, os slogans simples da "Guerra ao Terror" e a cobertura 24 horas transformaram esse estereótipo em "verdade".',
+'O resultado aparece nos números: os crimes de ódio contra muçulmanos nos EUA saltaram de 28 para 481 em um ano e, 25 anos depois, a desconfiança é maior do que logo após o atentado.',
+'A lição para quem comunica: toda história escolhe um herói e um vilão, e essa escolha ensina o público a enxergar o mundo.'],
+d:'O medo que muita gente sente sem saber de onde vem não surgiu do nada: foi construído durante décadas, com ajuda de filmes, TV e slogans.',
+html:art911}];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pc=p=>{const t=TM[p.tema]||{n:'',c:'#f6bfd3'};return `<a class="pc rv" href="#p-${p.s}">${p.img?`<img class="pimg" src="img/${p.img}.jpg" alt="" loading="lazy" decoding="async">`:`<div class="blk" style="background-color:${t.c}">${esc(t.n)}</div>`}<div class="bd"><h3>${esc(p.t)}</h3></div></a>`};
+const mq=t=>{const x=Array(8).fill(`<span>${t}</span>|`).join('');return `<div class="mq" aria-hidden="true"><div>${x}${x}</div></div>`};
+let filtro='todos';
+/* Em 1 minuto: um card rápido por tema */
+
+/* Decodificando: um momento, o que ele comunicou */
+
+
+/* Pra ver, ler e ouvir: curadoria da semana */
+
+document.getElementById('tn').innerHTML=T.map(([k,n,c])=>`<a href="#blog" data-f="${k}" style="--c:${c}">${n}</a>`).join('');
+document.getElementById('ftt').innerHTML=T.map(([k,n])=>`<a href="#blog" data-f="${k}">${n}</a>`).join('');
+
+const vazio=()=>{const n=filtro!=='todos'&&TM[filtro]?TM[filtro].n:'';return `<div class="empty rv"><h3>${n?'Em breve: textos sobre '+esc(n):'Os primeiros textos estão a caminho'}</h3><p>Assine a newsletter para receber cada texto novo assim que ele for publicado.</p><a class="pill" href="#newsletter">Quero receber</a></div>`};
+function titulo(){const t=TM[filtro];if(filtro==='todos'||!t)return 'Todos os <em>textos</em>';return esc(t.n)}
+const BQ={blog:'',um:'',cur:''};
+const norm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const bate=(p,q)=>!q||norm([p.t,p.d,p.linha,(p.um||[]).join(' '),TM[p.tema]&&TM[p.tema].n,p.tema2&&TM[p.tema2]&&TM[p.tema2].n].join(' ')).includes(norm(q));
+const lupa=(k,ph)=>`<label class="lupa rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input type="search" data-q="${k}" value="${esc(BQ[k])}" placeholder="${ph}" aria-label="${ph}"></label>`;
+const semRes=q=>`<div class="empty rv"><h3>Nada encontrado para "${esc(q)}"</h3><p>Tente outra palavra ou escolha outro tema.</p></div>`;
+const pcD=d=>`<a class="pc rv" href="#d-${d.s}"><img class="pimg" src="img/${d.img}.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 20%"><div class="bd"><span class="pc-k">Decodificando</span><h3>${d.titulo}</h3></div></a>`;
+function lista(){const l=(filtro==='todos'?P:P.filter(p=>p.tema===filtro||p.tema2===filtro)).filter(p=>bate(p,BQ.blog));const ds=DECS.filter(d=>filtro==='todos'||d.tema===filtro);if(!l.length&&!ds.length)return vazio();return `<div class="grid">${l.map(pc).join('')}${ds.map(pcD).join('')}</div>`}
+
+const umCard=p=>{const t=TM[p.tema];return `<article class="umm rv"><a class="umm-img" href="#p-${p.s}"><img src="img/${p.img}.jpg" alt="" loading="lazy" decoding="async"></a><div class="umm-bd"><div class="meta"><span class="tag" style="background:${t.c}">${esc(t.n)}</span><span>1 min de leitura</span></div><h3>${esc(p.t)}</h3><ul>${(p.um||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="pill" href="#p-${p.s}">Ler a matéria completa</a></div></article>`};
+let umF='todos';
+const umFil=()=>(umF==='todos'?P:P.filter(p=>p.tema===umF||p.tema2===umF)).filter(p=>bate(p,BQ.um));
+const umLista=()=>{const l=umFil();if(!l.length&&BQ.um)return semRes(BQ.um);return l.length?`<div class="um-top rv"><div class="meta">Rapidinho: o que já saiu no Em Pauta</div><ul>${l.map(p=>`<li><a href="#p-${p.s}"><b>${esc(p.t)}</b></a><span>${esc(p.linha||p.d)}</span></li>`).join('')}</ul></div><div class="umm-l">${l.map(umCard).join('')}</div>`:`<div class="empty rv"><h3>Em breve: resumos sobre ${esc(TM[umF].n)}</h3><p>Assim que uma matéria desse tema for publicada, o resumo de 1 minuto aparece aqui.</p></div>`};
+const umSec=(page)=>page?`<section class="sec" style="padding-top:10px"><div class="wrap"><div class="filt rv"><div class="chips">${[['todos','Todos','#fbe1ea'],...T].map(([k,n,c])=>`<button class="chip ico umchip${umF===k?' on':''}" data-um="${k}" style="--c:${c}" aria-label="${n}" title="${n}"><span class="ce" aria-hidden="true">${EM[k]||''}</span><span class="cnm">${n}</span></button>`).join('')}</div></div><div id="umlista">${umLista()}</div></div></section>`
+:`<section class="sec" style="padding-top:0"><div class="wrap"><div class="secttl rv"><div><div class="ey" style="justify-content:flex-start">Em 1 minuto</div><h2>Entenda rapidinho</h2><p>Um gostinho de cada matéria. Clique para ler completa.</p></div><a class="pill" href="#um-minuto">Ver em 1 minuto</a></div>
+<div class="spo">${P.slice(0,3).map(p=>{const t=TM[p.tema];return `<a class="spo-c rv" href="#p-${p.s}"><img src="img/${p.img}.jpg" alt="" loading="lazy" decoding="async"><div><span class="tag" style="background:${t.c}">${esc(t.n)}</span><h3>${esc(p.t)}</h3><p>${esc((p.um&&p.um[0]||p.d).split('. ')[0])}…</p><span class="spo-go">Ler a matéria →</span></div></a>`}).join('')}</div></div></section>`;
+const curMini=()=>`<section class="sec" style="padding-top:0"><div class="wrap"><div class="secttl rv"><div><div class="ey" style="justify-content:flex-start">Pra ver, ler e ouvir</div><h2>Indicações</h2><p>Filmes, séries e livros de cada matéria.</p></div><a class="pill" href="#curadoria">Ver indicações</a></div>
+<div class="cmini">${PAC.map(p=>{const caps=[...p.mar.filter(x=>x[0]).map(x=>x[0]),...(p.ler||[]).map(x=>x[4])].slice(0,4);return `<a class="cm rv" href="#curadoria"><div class="cm-st">${caps.length?caps.map((c,k)=>`<img src="img/${c}.jpg" alt="" loading="lazy" decoding="async" style="--k:${k}">`).join(''):p.mar.slice(0,3).map(([,n,,,c],k)=>`<span class="tile" style="--c:${c||'#f6bfd3'};--k:${k}"></span>`).join('')}</div><div><h3>${esc(p.titulo)}</h3><div class="cm-ic"><span>🎬 ${p.mar.length} pra maratonar</span>${p.ler&&p.ler.length?`<span>📚 ${p.ler.length} pra ler</span>`:''}</div></div></a>`}).join('')}</div></div></section>`;
+const DEC={s:'vestido-da-vinganca',img:'diana',cred:'Diana chega à Serpentine Gallery, em Londres, em junho de 1994. Imagem: reprodução',linha:'Como um vestido preto transformou a noite da confissão de Charles na noite de Diana.',tema:'moda',titulo:'O "vestido da vingança" da Princesa Diana',quando:'Junho de 1994 · edição clássica',
+partes:[
+['O momento','Na mesma noite em que foi ao ar a entrevista em que o príncipe Charles admitiu ter sido infiel, Diana chegou a uma festa na Serpentine Gallery, em Londres, com um vestido preto curto, de ombros de fora, assinado por Christina Stambolian.','#f6bfd3'],
+['O que foi dito sem palavras','Nada de look discreto de quem está se escondendo. O vestido comunicava confiança, liberdade e um recado claro: ela não ia sair de cena.','#bfe3ec'],
+['Por que funcionou','No dia seguinte, as capas dos jornais britânicos estamparam a foto dela. A imagem roubou a pauta, e a conversa deixou de ser só sobre a confissão dele.','#b7d68e'],
+['A lição','Uma imagem bem escolhida, na hora certa, muda a narrativa. Às vezes o que você veste fala mais alto do que qualquer comunicado.','#ffe27a']]};
+const decCard=d=>`<article class="dec rv"><a class="lado" href="#d-${d.s}"><img class="dec-ft" src="img/${d.img}.jpg" alt="${esc(d.titulo)}" loading="lazy" decoding="async"><span class="dec-sh"></span><span class="tag">${esc(TM[d.tema].n)}</span><div><h3>${d.titulo}</h3><p>${d.quando}</p><span class="dec-go">Ler o decodificado →</span></div></a>
+<div class="partes">${d.partes.map(([h,t,c])=>`<div class="pt" style="--k:${c}"><h4>${h}</h4><p>${t}</p></div>`).join('')}</div></article>`;
+const decLista=()=>{const l=decF==='todos'?DECS:DECS.filter(d=>d.tema===decF);return l.length?l.map(decCard).join(''):`<div class="empty rv"><h3>Em breve: decodificados de ${esc(TM[decF].n)}</h3><p>Assim que um momento desse tema for destrinchado, ele aparece aqui.</p></div>`};
+const decSec=(page)=>`<section class="sec"${page?' style="padding-top:10px"':' style="padding-top:0"'}><div class="wrap">${page?`<div class="filt rv"><div class="chips">${[['todos','Todos','#fbe1ea'],...T].map(([k,n,c])=>`<button class="chip ico dchip${decF===k?' on':''}" data-dc="${k}" style="--c:${c}" aria-label="${n}" title="${n}"><span class="ce" aria-hidden="true">${EM[k]||''}</span><span class="cnm">${n}</span></button>`).join('')}</div></div><div id="declista">${decLista()}</div>`:`<div class="secttl rv"><div><div class="ey" style="justify-content:flex-start">Decodificando</div><h2>O que estava sendo dito</h2><p>Um momento que deu o que falar, destrinchado: o que foi comunicado por trás.</p></div><a class="pill" href="#decodificando">Ver a série</a></div>${decCard(DECS[0])}`}</div></section>`;
+function decPage(sl){const d=DECS.find(x=>x.s===sl);if(!d)return null;const t=TM[d.tema];const outros=DECS.filter(x=>x!==d);
+return `<article class="wrap dpage"><a class="voltar rv" href="#decodificando">← Decodificando</a>
+<header class="art-hd"><div class="meta rv"><span class="tag" style="background:${t.c}">${esc(t.n)}</span><span>Decodificando</span><span>${esc(d.quando)}</span></div><h1 class="rv">${d.titulo}</h1><p class="dek rv">${esc(d.linha)}</p></header>
+<div class="dp-g"><figure class="dp-f rv"><img src="img/${d.img}.jpg" alt="${esc(d.titulo)}"><figcaption>${esc(d.cred)}</figcaption></figure>
+<div class="dp-t">${d.partes.map(([h,x,c],i)=>`<section class="dp-s rv" style="--k:${c}"><span class="dp-n">0${i+1}</span><h2>${h}</h2><p>${x}</p></section>`).join('')}</div></div>
+${outros.length?`<section class="sec"><h2 class="h2"><span class="serif">Outros decodificados</span></h2>${outros.map(decCard).join('')}</section>`:''}</article>`}
+const DECS=[DEC];
+let decF='todos';
+/* Curadoria: um pacote de indicações por matéria */
+const PAC=[{tema:'marketing',tema2:'cultura-pop',post:'efeito-kardashian',img:'kim-skims',titulo:'O efeito Kardashians',mar:MAR2,ler:[]},{tema:'geopolitica',tema2:'historia',post:'midia-eua-xenofobia',img:'torres',titulo:'11 de Setembro e a Guerra ao Terror',mar:MAR,ler:LER}];
+let curF='todos';
+/* Diquinhas: dicas rápidas por tema. Para publicar uma, adicione {tema:'beleza', t:'Título', x:'Texto da dica'} */
+const DQ=[];
+let dqF='todos';
+const dqLista=()=>{const l=dqF==='todos'?DQ:DQ.filter(d=>d.tema===dqF);const n=dqF!=='todos'&&TM[dqF]?TM[dqF].n:'';return l.length?`<div class="dq-g">${l.map(d=>`<article class="dq rv" style="--c:${TM[d.tema].c}"><div class="meta">${EM[d.tema]||''} ${esc(TM[d.tema].n)}</div><h3>${esc(d.t)}</h3><p>${esc(d.x)}</p></article>`).join('')}</div>`:`<div class="empty rv"><h3>${n?'Em breve: diquinhas de '+esc(n):'As primeiras diquinhas estão a caminho'}</h3><p>Dicas rápidas e práticas, uma por card, para aplicar no dia a dia.</p></div>`};
+const mini=(thumb,n,m)=>`<li class="mi"><a href="#obra-${slug(n)}">${thumb}<div><b>${esc(n)}</b><span>${esc(m)}</span></div></a></li>`;
+const pacote=p=>{const t=TM[p.tema];const post=P.find(x=>x.s===p.post);return `<article class="pac rv">
+<a class="pac-capa" href="#p-${p.post}"><img src="img/${p.img}.jpg" alt="" loading="lazy" decoding="async"><div class="pac-tx"><span class="tag" style="background:${t.c}">${esc(t.n)}</span><h3>${esc(p.titulo)}</h3><p>Da matéria: ${esc(post?post.t:'')}</p><span class="pill">Ler a matéria</span></div></a>
+<div class="pac-ind"><h4>Pra maratonar</h4><ul>${p.mar.map(([i,n,o,,c])=>mini(i?`<img src="img/${i}.jpg" alt="" loading="lazy" decoding="async">`:`<span class="tile sm-t" style="--c:${c||'#f6bfd3'}"></span>`,n,o)).join('')}</ul>
+${p.ler&&p.ler.length?`<h4>Pra ler</h4><ul>${p.ler.map(([n,a,ed,,c])=>mini(`<img src="img/${c}.jpg" alt="" loading="lazy" decoding="async">`,n,a+' · '+ed)).join('')}</ul>`:''}</div></article>`};
+const pacLista=()=>{const l=(curF==='todos'?PAC:PAC.filter(p=>p.tema===curF||p.tema2===curF)).filter(p=>!BQ.cur||norm([p.titulo,...p.mar.map(x=>x[1]+' '+x[2]+' '+(x[3]||'')),...(p.ler||[]).map(x=>x[0]+' '+x[1])].join(' ')).includes(norm(BQ.cur)));if(!l.length&&BQ.cur)return semRes(BQ.cur);return l.length?l.map(pacote).join(''):`<div class="empty rv"><h3>Em breve: indicações de ${esc(TM[curF].n)}</h3><p>As indicações aparecem aqui assim que uma matéria desse tema for publicada.</p></div>`};
+const curSec=(page)=>`<section class="sec"${page?' style="padding-top:20px"':' style="padding-top:0"'}><div class="wrap">${page?`<div class="filt rv"><div class="chips">${[['todos','Todos','#fbe1ea'],...T].map(([k,n,c])=>`<button class="chip ico cchip${curF===k?' on':''}" data-cc="${k}" style="--c:${c}" aria-label="${n}" title="${n}"><span class="ce" aria-hidden="true">${EM[k]||''}</span><span class="cnm">${n}</span></button>`).join('')}</div></div>`:`<div class="secttl rv"><div><div class="ey" style="justify-content:flex-start">Pra ver, ler e ouvir</div><h2>Indicações</h2><p>Filmes, séries e livros indicados nas matérias, organizados por tema.</p></div><a class="pill" href="#curadoria">Ver indicações</a></div>`}
+<div id="curlista" class="curl">${page?pacLista():PAC.slice(0,1).map(pacote).join('')}</div></div></section>`;
+
+const V={
+inicio:()=>`
+<section class="wrap hero">
+<h1 class="h1x rv">em pauta.</h1>
+<p class="h1a rv">comportamento &amp; comunicação</p>
+<p class="txt rv">O que está por trás do jeito como a gente se comunica.</p>
+<a class="pill rv" href="#blog">Ler o blog</a>
+</section>
+<div class="rabisco" aria-hidden="true"><svg viewBox="0 0 1200 80" preserveAspectRatio="none"><defs><filter id="lapis" x="-2%" y="-50%" width="104%" height="200%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs><path id="rab" d="M6 44 C 90 14, 170 70, 260 42 S 430 12, 520 40 S 690 72, 780 42 S 950 12, 1040 40 S 1150 64, 1194 38" fill="none" stroke="#3b3b3b" stroke-width="3.2" stroke-linecap="round" filter="url(#lapis)"/></svg></div>
+<section class="sec"><div class="wrap">
+<div class="ey rv">Boas-vindas ao Em Pauta</div>
+<h2 class="h2 rv">Para os curiosos, os estrategistas e quem quer entender o que move as pessoas.</h2>
+<p class="lead rv">Cada texto parte de um comportamento real, explica o que está por trás dele e mostra o que isso ensina sobre comunicação.</p>
+${P.length?`<div class="grid gcar">${P.slice(0,3).map(pc).join('')}</div>`:''}
+</div></section>
+${testeSec()}
+${umSec()}
+${decSec()}
+${curMini()}
+<section class="sec" style="padding-top:0"><div class="wrap club">
+<div class="rv">
+<div class="ey" style="justify-content:flex-start">Newsletter</div>
+<h2>entre para a pauta da semana</h2>
+<h4>Um comportamento, uma explicação e uma lição de comunicação, toda segunda-feira no seu e-mail.</h4>
+<p>Sem spam e sem fórmula mágica. Só leitura boa para quem trabalha com pessoas, marcas ou simplesmente gosta de entender o mundo.</p>
+<a class="pill" href="#newsletter">Quero assinar</a>
+</div>
+<div class="panel rv"><svg viewBox="0 0 400 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração de um envelope com cartas"><rect width="400" height="430" fill="#bfe3ec"/><g stroke="rgba(255,255,255,.5)"><path d="M0 40h400M0 80h400M0 120h400M0 160h400M0 200h400M0 240h400M0 280h400M0 320h400M0 360h400M0 400h400M40 0v430M80 0v430M120 0v430M160 0v430M200 0v430M240 0v430M280 0v430M320 0v430M360 0v430"/></g><ellipse cx="200" cy="368" rx="140" ry="14" fill="rgba(0,0,0,.12)"/><rect x="90" y="110" width="220" height="150" rx="6" fill="#fff" stroke="#2a2a2a" stroke-width="2" transform="rotate(-6 200 185)"/><path d="M98 112l102 64 102-64" fill="none" stroke="#2a2a2a" stroke-width="1.5" transform="rotate(-6 200 185)"/><rect x="70" y="190" width="260" height="170" rx="8" fill="#f6bfd3" stroke="#2a2a2a" stroke-width="2"/><path d="M70 196l130 90 130-90" fill="#fbe1ea" stroke="#2a2a2a" stroke-width="2"/><circle cx="200" cy="286" r="22" fill="#e3263c" stroke="#2a2a2a" stroke-width="2"/><text x="200" y="293" text-anchor="middle" font-family="DM Serif Display,serif" font-size="20" fill="#fff">ep</text></svg></div>
+</div></section>
+<section class="sec band-pink"><div class="wrap">
+<h2 class="h2 rv">Quem escreve</h2>
+<div class="author rv"><div class="av">BF</div><div><h3>Bruna Fernandes</h3><p>Profissional de marketing e comunicação.</p><p>Aqui, ela escreve sobre o que move as pessoas e como elas se comunicam, passando por cultura pop, música, cinema, moda, história e geopolítica.</p><a class="pill" href="#sobre">Conheça o blog</a></div></div>
+</div></section>`,
+
+blog:()=>`
+<section class="wrap ph">
+<h1 class="rv" id="bt">${titulo()}</h1>
+
+</section>
+<section class="wrap"><div id="lista">${lista()}</div></section>`,
+
+'um-minuto':()=>`<section class="wrap ph"><h1 class="rv">Entenda <em>rapidinho</em></h1><p class="lead rv">Cada matéria do Em Pauta resumida em um minuto. Leia o essencial aqui e, se quiser se aprofundar, vá para o texto completo.</p></section>${umSec(1)}`,
+decodificando:()=>`<section class="wrap ph"><h1 class="rv">O que estava <em>sendo dito</em></h1><p class="lead rv">Toda semana, um momento que deu o que falar (um clipe, uma campanha, um look, um discurso) destrinchado para mostrar o que foi comunicado por trás.</p></section>${decSec(1)}`,
+curadoria:()=>`<section class="wrap ph"><h1 class="rv"><em>Indicações</em></h1><p class="lead rv">Filmes, séries e livros indicados nas matérias do Em Pauta. Escolha um tema para encontrar as indicações.</p></section>${curSec(1)}`,
+sobre:()=>`
+<section class="wrap ph">
+<h1 class="rv">Ninguém comunica <em>à toa</em></h1>
+<p class="lead rv">O Em Pauta nasceu de uma pergunta simples: por que as pessoas reagem como reagem ao que veem, ouvem e leem? A resposta quase nunca está só na mensagem.</p></section>
+<section class="sec" style="padding-top:40px"><div class="wrap">
+<h2 class="h2 rv"><span class="serif">Como cada texto é construído</span></h2>
+<div class="steps">
+<div class="step"><i>1</i><h3>O comportamento</h3><p>Algo que as pessoas fazem, e que todo mundo reconhece.</p></div>
+<div class="step"><i>2</i><h3>A explicação</h3><p>O que a história, a cultura ou o contexto mundial dizem sobre isso.</p></div>
+<div class="step"><i>3</i><h3>O lado da comunicação</h3><p>Como marcas, pessoas e instituições usam esse comportamento para se comunicar.</p></div>
+<div class="step"><i>4</i><h3>A lição</h3><p>O que você leva, na vida pessoal ou no trabalho.</p></div>
+</div></div></section>
+<section class="sec band-pink"><div class="wrap">
+<h2 class="h2 rv">Quem escreve</h2>
+<div class="author rv"><div class="av">BF</div><div><h3>Bruna Fernandes</h3><p>Profissional de marketing e comunicação.</p><p>Escreve sobre comportamento e comunicação, ligando o que acontece na cultura, na história e no mundo ao jeito como as pessoas se expressam no dia a dia.</p></div></div>
+</div></section>`,
+
+newsletter:()=>`
+<section class="wrap ph">
+<h1 class="rv">A pauta da <em>semana</em></h1>
+<p class="lead rv">Toda segunda-feira: um comportamento, uma explicação e uma lição de comunicação, direto no seu e-mail.</p>
+<form class="form rv" id="form" novalidate>
+<label>Seu nome<input id="fn" name="nome" autocomplete="given-name" required></label>
+<label>Seu e-mail<input id="fe" name="email" type="email" autocomplete="email" required></label>
+<label>Você lê como<select id="fp"><option>Curiosa(o)</option><option>Profissional de comunicação</option><option>Empreendedor(a)</option><option>Estudante</option></select></label>
+<button class="pill" type="submit">Quero receber</button>
+<div class="ok" id="ok" role="status"></div>
+<p class="note" style="margin:0">Formulário de demonstração: conecte a uma ferramenta de newsletter (como Substack ou Mailchimp) para receber inscrições de verdade.</p>
+</form></section>`};
+
+const postit=h=>h.replace(/<h2 class="(k\d) rv">([^<:]+)(?::\s*([^<]*))?<\/h2>/g,(m,k,n,sub)=>`<h2 class="pi ${k} rv"><span class="pi-n">${n.trim()}</span>${sub?`<span class="pi-s">${sub.charAt(0).toUpperCase()+sub.slice(1)}</span>`:''}</h2>`);
+function post(p){
+  const t=TM[p.tema]||{n:'',c:'#f6bfd3'},t2=p.tema2&&TM[p.tema2];
+  const H=['O comportamento','A explicação','O lado da comunicação','A lição'];
+  const rel=P.filter(x=>x!==p).slice(0,3);
+  const corpo=postit(p.html?p.html():p.b.map((s,j)=>`<h2 class="k${j+1} rv">${H[j]}</h2>${s.map(x=>`<p class="rv">${esc(x)}</p>`).join('')}`).join(''));
+  return `<div class="prog" aria-hidden="true"><i id="prog"></i></div><article class="wrap">
+<header class="art-hd"><div class="meta rv"><span class="tag" style="background:${t.c}">${esc(t.n)}</span>${t2?`<span class="tag" style="background:${t2.c}">${esc(t2.n)}</span>`:''}<span>${p.m} min de leitura</span>${p.data?`<span>${esc(p.data)}</span>`:''}</div>
+<h1 class="rv">${esc(p.t)}</h1><p class="dek rv">${esc(p.d)}</p></header>
+${p.capa?p.capa():p.img?`<figure class="capa-art rv"><img src="img/${p.img}.jpg" alt="Torre Sul do World Trade Center em chamas após o impacto do segundo avião, em 11 de setembro de 2001"><figcaption>11 de setembro de 2001, Nova York. Foto: Robert / Flickr</figcaption></figure>`:''}
+<div class="body">${corpo}</div>
+${rel.length?`<section class="sec" style="padding-bottom:0"><h2 class="h2"><span class="serif">Leia também</span></h2><div class="grid">${rel.map(pc).join('')}</div></section>`:''}
+</article>`;
+}
+
+/* interações das matérias */
+function realcar(){
+  rabisco();
+  testeRun();
+  const pis=document.querySelectorAll('h2.pi');if(pis.length){const io2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io2.unobserve(en.target)}}),{threshold:.6});pis.forEach(h=>io2.observe(h))}
+  const hp=location.hash.slice(1);const pp=hp.startsWith('p-')&&P.find(x=>'p-'+x.s===hp);if(pp&&pp.js)pp.js();
+  const tl=document.getElementById('tl');
+  if(tl){let i=0;const c=document.getElementById('tlc'),n=document.getElementById('tln');
+    const show=(k,anim)=>{i=(k+TL.length)%TL.length;const [a,h,x,cor]=TL[i];
+      tl.querySelectorAll('.tl-a').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+      const put=()=>{c.style.setProperty('--c',cor);c.innerHTML=`<div class="tl-ano">${a}</div><div><h4>${esc(h)}</h4><p>${esc(x)}</p><button class="sm" data-go="aprofundar">Saiba mais</button></div>`;n.textContent=(i+1)+' de '+TL.length};
+      if(anim&&c.animate&&!reduce){c.animate([{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:'translateY(6px)',filter:'blur(3px)'}],{duration:180,easing:'ease-in'}).finished.then(()=>{put();c.animate([{opacity:0,transform:'translateY(6px)',filter:'blur(3px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:380,easing:'cubic-bezier(.22,.61,.36,1)'})})}else put()};
+    show(0);
+    tl.addEventListener('click',e=>{const b=e.target.closest('.tl-a');if(b)show(+b.dataset.i,1);const p=e.target.closest('.tl-p');if(p)show(i+(+p.dataset.d),1)});
+  }
+  const bars=document.querySelectorAll('.tr i');
+  if(bars.length){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.style.width=en.target.dataset.w+'%';io.unobserve(en.target)}}),{threshold:.4});bars.forEach(b=>io.observe(b))}
+}
+addEventListener('scroll',()=>{const p=document.getElementById('prog');if(!p)return;const a=document.querySelector('article.wrap');const r=a.getBoundingClientRect();const tot=a.offsetHeight-innerHeight;p.style.width=Math.max(0,Math.min(100,(-r.top)/Math.max(tot,1)*100))+'%'},{passive:true});
+
+/* Teste: o que você deve ler (cruza interesses com os temas de todas as matérias) */
+const TESTE=[
+['Que tipo de série você mais assiste?',[['Reality show e série de famosos',['cultura-pop','comportamento']],['Série baseada em fatos reais ou de época',['historia']],['Série sobre política, guerra ou espionagem',['geopolitica']],['Série de moda, estilo ou transformação',['moda','beleza']]]],
+['E filmes? Você prefere…',[['Os indicados ao Oscar e filmes de diretor',['cinema']],['Documentários sobre marcas e golpes famosos',['marketing']],['Musicais e cinebiografias de cantores',['musica','cinema']],['Comédias e filmes que viraram meme',['cultura-pop']]]],
+['O que mais toca no seu fone?',[['Pop e os hits do momento',['musica','cultura-pop']],['Podcast de notícias e atualidades',['geopolitica']],['Podcast de história ou true crime',['historia']],['Podcast de negócios e marketing',['marketing']]]],
+['Que perfis você mais segue nas redes?',[['Maquiadoras e skincare',['beleza']],['Moda, looks e brechó',['moda']],['Fofoca, memes e famosos',['cultura-pop']],['Marcas e criadores que explicam tendências',['marketing','comportamento']]]],
+['O que você mais salva no feed?',[['Tutorial de make ou cabelo',['beleza']],['Look para copiar depois',['moda']],['Explicação sobre o que está acontecendo no mundo',['geopolitica']],['Curiosidade sobre por que as pessoas fazem o que fazem',['comportamento']]]],
+['Na hora de ler, você escolhe…',[['Livro de história ou biografia',['historia']],['Notícia internacional',['geopolitica']],['Revista de moda e beleza',['moda','beleza']],['Bastidores de campanhas e marcas',['marketing']]]],
+['Qual destes programas você toparia agora?',[['Show ou festival',['musica']],['Cinema ou maratona de série',['cinema','cultura-pop']],['Exposição ou museu',['historia']],['Desfile ou bazar de moda',['moda']]]],
+['Quando um assunto viraliza, você quer saber…',[['Por que todo mundo entrou na trend',['comportamento']],['Qual marca está por trás',['marketing']],['Qual música ou artista está no meio',['musica']],['Que filme ou série começou tudo',['cinema','cultura-pop']]]]];
+const testeSec=()=>`<section class="sec" style="padding-top:10px"><div class="wrap"><div class="teste rv" id="teste"><div class="te-hd"><div class="ey" style="justify-content:flex-start">Teste rápido</div><h2>O que você deveria ler no Em Pauta?</h2><p>Oito perguntas rápidas sobre o que você gosta de assistir, ouvir, ler e seguir. No fim, a gente cruza suas respostas com os temas de todas as matérias publicadas.</p></div><div id="te"></div></div></div></section>`;
+function testeRun(){
+  const box=document.getElementById('te');if(!box)return;let q=0,pts={};
+  const draw=()=>{
+    if(q<TESTE.length){const [p,ops]=TESTE[q];box.innerHTML=`<div class="te-bar"><span>${q+1} de ${TESTE.length}</span><i><b style="width:${q/TESTE.length*100}%"></b></i></div><p class="te-q">${esc(p)}</p><div class="te-ops">${ops.map(([o],k)=>`<button class="te-o" data-k="${k}">${esc(o)}</button>`).join('')}</div>`}
+    else{
+      const top=Object.entries(pts).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+      const nota=p=>(top.indexOf(p.tema)>-1?3-top.indexOf(p.tema):0)*2+(p.tema2&&top.indexOf(p.tema2)>-1?3-top.indexOf(p.tema2):0);
+      const rec=P.map(p=>[p,nota(p)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+      box.innerHTML=`<div class="te-res"><div class="meta">Seu resultado</div><h3>Seus temas: ${top.map(k=>`<a href="#blog" data-f="${k}" class="te-t" style="--c:${TM[k].c}">${esc(TM[k].n)}</a>`).join(' ')}</h3>
+${rec.length?`<p>Comece por ${rec.length>1?'estas matérias':'esta matéria'}:</p><div class="grid">${rec.slice(0,3).map(pc).join('')}</div>`:`<p>Ainda não publicamos sobre esses temas, mas eles já estão na pauta. Enquanto isso, comece por aqui:</p><div class="grid">${P.slice(0,3).map(pc).join('')}</div>`}
+<button class="pill" id="te-r" style="margin-top:18px">Refazer o teste</button></div>`;
+      box.querySelectorAll('.rv').forEach(e=>e.classList.remove('rv'));
+    }
+    if(box.animate&&!reduce)box.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
+  };
+  draw();
+  box.addEventListener('click',e=>{const o=e.target.closest('.te-o');if(o){TESTE[q][1][+o.dataset.k][1].forEach((k,i)=>pts[k]=(pts[k]||0)+(i?1:2));q++;draw();return}if(e.target.id==='te-r'){q=0;pts={};draw()}});
+}
+
+function rabisco(){const p=document.getElementById('rab');if(!p)return;const L=p.getTotalLength(),wrap=p.closest('.rabisco');p.style.strokeDasharray=L;
+  const upd=()=>{if(!document.body.contains(p))return;const r=wrap.getBoundingClientRect(),vh=innerHeight;let t=(vh-r.top)/(vh*.75);t=Math.max(0,Math.min(1,t));if(reduce)t=1;p.style.strokeDashoffset=L*(1-t)};
+  upd();addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd)}
+
+function ajustaLead(){const h=app.querySelector('.ph h1'),l=app.querySelector('.ph .lead');if(!h||!l)return;const r=document.createRange();r.selectNodeContents(h);const w=r.getBoundingClientRect().width;const pe=l.parentElement,cs=getComputedStyle(pe),cap=pe.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const W=Math.min(Math.max(Math.min(w,1000),520),cap);l.style.maxWidth=W+'px';l.style.width=W+'px';l.style.textWrap='pretty'}
+
+/* menu */
+(function(){const m=document.getElementById('menu'),b=document.getElementById('mbtn'),q=document.getElementById('mq'),r=document.getElementById('mres');
+document.getElementById('mtemas').innerHTML=T.map(([k,n,c])=>`<a href="#blog" data-f="${k}" style="--c:${c}"><span class="mdot" aria-hidden="true"></span>${n}</a>`).join('');
+const abre=()=>{m.hidden=false;requestAnimationFrame(()=>m.classList.add('on'));b.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';setTimeout(()=>q.focus({preventScroll:true}),350)};
+const fecha=()=>{m.classList.remove('on');b.setAttribute('aria-expanded','false');document.body.style.overflow='';setTimeout(()=>m.hidden=true,350)};
+b.addEventListener('click',abre);
+m.addEventListener('click',e=>{if(e.target.closest('[data-mclose]')||e.target.closest('a'))fecha()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)fecha()});
+q.addEventListener('input',()=>{const v=q.value.trim();if(!v){r.innerHTML='';return}
+const ps=P.filter(p=>bate(p,v)).map(p=>`<a href="#p-${p.s}"><small>Matéria</small>${esc(p.t)}</a>`);
+const os=(typeof todasObras==='function'?todasObras():[]).filter(o=>norm(o.n+' '+o.meta).includes(norm(v))).map(o=>`<a href="#obra-${slug(o.n)}"><small>Indicação</small>${esc(o.n)}</a>`);
+const all=[...ps,...os].slice(0,8);r.innerHTML=all.length?all.join(''):`<p>Nada encontrado para "${esc(v)}".</p>`});
+})();
+addEventListener('resize',()=>{const l=app.querySelector('.ph .lead');if(l){l.style.width='';l.style.maxWidth=''}ajustaLead()});
+/* Páginas de cada indicação */
+const OBRAS={
+'ponto-de-virada-geracao-11-de-setembro':{post:'midia-eua-xenofobia',tipo:'Documentário',r:['Lançado pela Netflix em setembro de 2026, às vésperas dos 25 anos dos atentados, o documentário é dirigido por Brian Knappenberger, o mesmo de "Ponto de Virada: 11/9 e a Guerra ao Terror".','Em vez de reconstruir o dia dos ataques, ele acompanha pessoas que eram crianças ou muito jovens em 2001 e mostra como as décadas seguintes, com guerras, desconfiança e vigilância, moldaram a vida delas.'],p:'Mostra o efeito de longo prazo do discurso pós-11 de Setembro numa geração inteira.'},
+'ponto-de-virada-11-9-e-a-guerra-ao-terror':{post:'midia-eua-xenofobia',tipo:'Série documental · 5 episódios',r:['Minissérie original da Netflix, de 2021, criada por Brian Knappenberger e lançada quando os atentados completaram 20 anos.','Ela vai das origens da Al-Qaeda, nos anos 1980, até a resposta dos EUA no Oriente Médio, passando pelas guerras do Afeganistão e do Iraque, por Guantánamo e pelas prisões secretas.'],p:'Ajuda a entender como a "Guerra ao Terror" foi vendida ao público e o que ela causou.'},
+'american-manhunt-osama-bin-laden':{post:'midia-eua-xenofobia',tipo:'Série documental · 3 episódios',r:['Série da Netflix de 2025 que acompanha a caçada a Osama bin Laden, com imagens raras e entrevistas com pessoas de dentro da CIA.','Começa logo depois do 11 de Setembro, passa pelos anos em que a pista esfriou, depois da batalha de Tora Bora, e termina na operação que matou Bin Laden no Paquistão, em 2011.'],p:'Mostra como o "inimigo número 1" foi construído e perseguido aos olhos do público.'},
+'refens':{post:'midia-eua-xenofobia',tipo:'Série documental · 4 episódios',r:['Série da HBO lançada em 2022 sobre a crise dos reféns no Irã: em 4 de novembro de 1979, estudantes iranianos invadiram a embaixada americana em Teerã e fizeram mais de 60 americanos reféns.','Com imagens inéditas e entrevistas com reféns e com o lado iraniano, ela conta a revolução, a missão de resgate fracassada e o peso da crise na eleição americana de 1980.'],p:'Foi uma das crises transmitidas pela TV que ajudaram a fixar a imagem do "inimigo" no imaginário americano.'},
+'11-de-setembro-no-gabinete-de-crise-do-presidente':{post:'midia-eua-xenofobia',tipo:'Documentário',r:['Documentário de 2021 (no original, "9/11: Inside the President\'s War Room") que reconstrói o dia dos atentados de dentro do governo americano.','George W. Bush, Dick Cheney, Condoleezza Rice e outros membros da equipe contam, hora a hora, como as decisões foram tomadas e como o presidente se dirigiu ao país.'],p:'É um prato cheio para analisar a comunicação oficial: o que foi dito, como e por quê.'},
+'o-mauritano':{post:'midia-eua-xenofobia',tipo:'Filme',r:['Filme de 2021 baseado na história real de Mohamedou Ould Slahi, mauritano preso em Guantánamo por cerca de 14 anos sem nunca ser formalmente acusado.','Tahar Rahim faz Slahi e Jodie Foster vive a advogada Nancy Hollander, que assume a defesa dele. Foster ganhou o Globo de Ouro de atriz coadjuvante pelo papel.'],p:'Mostra na prática como a desconfiança virou política de Estado depois do 11 de Setembro.'},
+'fahrenheit-11-de-setembro':{post:'midia-eua-xenofobia',tipo:'Documentário',r:['Documentário de Michael Moore, de 2004, que critica a forma como o governo Bush usou os atentados para justificar a Guerra do Iraque.','Ganhou a Palma de Ouro em Cannes e se tornou um dos documentários de maior bilheteria da história.'],p:'É assumidamente opinativo, então vale ver como exemplo de comunicação que também escolhe herói e vilão.'},
+'orientalismo':{post:'midia-eua-xenofobia',tipo:'Livro',r:['Publicado em 1978 pelo intelectual palestino-americano Edward Said, é um dos livros mais influentes do século 20 sobre cultura e poder.','Said mostra como a literatura, a arte e a academia ocidentais criaram uma ideia de "Oriente" exótico, atrasado e perigoso, que diz mais sobre o Ocidente do que sobre os povos retratados.'],p:'É a base teórica para entender o estereótipo do árabe vilão que a matéria discute.'},
+'o-vulto-das-torres':{post:'midia-eua-xenofobia',tipo:'Livro',r:['Livro-reportagem do jornalista Lawrence Wright, vencedor do Prêmio Pulitzer de 2007.','Conta a formação da Al-Qaeda e o caminho até o 11 de Setembro, com perfis de Bin Laden e dos agentes americanos que tentaram impedir os ataques. Tem ritmo de thriller.'],p:'Dá o contexto que a cobertura simplificada da época deixava de fora.'},
+'persepolis':{post:'midia-eua-xenofobia',tipo:'Livro em quadrinhos',r:['Autobiografia em quadrinhos de Marjane Satrapi, que conta a infância dela no Irã durante a revolução islâmica de 1979 e a guerra com o Iraque.','Virou também um filme de animação em 2007, indicado ao Oscar.'],p:'Mostra o Irã pelos olhos de quem viveu lá, bem longe do estereótipo.'},
+'keeping-up-with-the-kardashians':{post:'efeito-kardashian',tipo:'Reality show · 20 temporadas',r:['Estreou no canal E! em outubro de 2007 e durou 20 temporadas, até 2021.','Acompanhou a rotina de Kris Jenner e dos filhos, com brigas, viagens, casamentos e bastidores, e transformou a família em uma das mais famosas do mundo.'],p:'Foi a vitrine em que o público viu cada irmã criar o estilo que depois virou marca.'},
+'the-kardashians':{post:'efeito-kardashian',tipo:'Reality show',r:['O reality atual da família, que estreou em 2022 no Hulu, nos EUA, e no Disney+ no Brasil.','Mostra a rotina das irmãs e de Kris já como empresárias, com as marcas, os lançamentos e as parcerias aparecendo no meio da vida pessoal.'],p:'Dá para ver, em tempo real, o reality e o negócio se misturando.'},
+'fyre-festival-fiasco-no-caribe':{post:'efeito-kardashian',tipo:'Documentário',r:['Documentário da Netflix de 2019 sobre o Fyre Festival, um festival de música de luxo nas Bahamas, marcado para 2017, que nunca aconteceu de verdade.','A divulgação foi feita por modelos e influenciadoras no Instagram, e os ingressos esgotaram. Quem chegou encontrou barracas improvisadas e sanduíches de queijo.'],p:'Mostra o poder, e o perigo, de um post de quem a gente admira.'},
+'fake-famous':{post:'efeito-kardashian',tipo:'Documentário',r:['Documentário da HBO de 2021, dirigido pelo jornalista Nick Bilton.','Ele faz um experimento: tenta transformar três pessoas comuns de Los Angeles em influenciadoras comprando seguidores, curtidas e montando fotos de uma vida de luxo.'],p:'Escancara como a imagem de sucesso no feed pode ser fabricada.'}};
+const slug=n=>norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const obraDe=n=>OBRAS[slug(n)];
+function todasObras(){const o=[];PAC.forEach(p=>{p.mar.forEach(([i,n,meta,t,c])=>o.push({i,n,meta,t,c,post:p.post,lv:0}));(p.ler||[]).forEach(([n,a,ed,t,c])=>o.push({i:c,n,meta:a+' · '+ed,t,post:p.post,lv:1}))});return o}
+function obraPage(sl){const it=todasObras().find(x=>slug(x.n)===sl);if(!it)return null;const d=OBRAS[sl]||{};const post=P.find(x=>x.s===it.post);const irm=todasObras().filter(x=>x.post===it.post&&slug(x.n)!==sl).slice(0,4);
+return `<section class="wrap obra"><a class="voltar rv" href="#curadoria">← Indicações</a><div class="ob-g"><div class="ob-cap rv">${it.i?`<img src="img/${it.i}.jpg" alt="${it.lv?'Capa':'Pôster'} de ${esc(it.n)}">`:tile(it.n,it.c)}</div><div class="ob-t"><div class="meta rv">${esc(d.tipo||(it.lv?'Livro':'Pra maratonar'))} · ${esc(it.meta)}</div><h1 class="rv">${esc(it.n)}</h1>${(d.r||[it.t]).map(x=>`<p class="rv">${esc(x)}</p>`).join('')}${d.p?`<div class="ob-pq rv"><b>Por que está no Em Pauta</b><p>${esc(d.p)}</p></div>`:''}${post?`<a class="pill rv" href="#p-${post.s}">Ler a matéria: ${esc(post.t)}</a>`:''}</div></div>
+${irm.length?`<h2 class="h2 rv" style="margin-top:56px"><span class="serif">Da mesma matéria</span></h2><div class="ob-mais">${irm.map(x=>`<a class="ob-m rv" href="#obra-${slug(x.n)}">${x.i?`<img src="img/${x.i}.jpg" alt="" loading="lazy">`:tile(x.n,x.c)}<b>${esc(x.n)}</b></a>`).join('')}</div>`:''}</section>`}
+function view(h){
+  if(h.startsWith('d-')){const o=decPage(h.slice(2));if(o)return o}
+  if(h.startsWith('obra-')){const o=obraPage(h.slice(5));if(o)return o}
+  if(h.startsWith('p-')){const p=P.find(x=>x.s===h.slice(2));if(p)return post(p)}
+  return (V[h]||V.inicio)();
+}
+const app=document.getElementById('app');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function marcar(){
+  const h=location.hash.slice(1)||'inicio';
+  document.querySelectorAll('#tn a').forEach(a=>a.classList.toggle('on',h==='blog'&&a.dataset.f===filtro));
+}
+function paint(h){
+  app.innerHTML=view(h);
+  const r=h.startsWith('p-')?'blog':h.startsWith('obra-')?'curadoria':h.startsWith('d-')?'decodificando':(V[h]?h:'inicio');
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+  const MOBd=matchMedia('(max-width:760px)').matches;app.querySelectorAll('.rv').forEach((el,i)=>el.style.animationDelay=Math.min(i,MOBd?5:10)*(MOBd?40:60)+'ms');
+  app.classList.remove('in');void app.offsetWidth;app.classList.add('in');
+  const p=h.startsWith('p-')?P.find(x=>'p-'+x.s===h):null;
+  document.title=p?p.t+' · Em Pauta':(h.startsWith('obra-')||h.startsWith('d-'))&&app.querySelector('.obra h1,.dpage h1')?app.querySelector('.obra h1,.dpage h1').textContent+' · Em Pauta':'Em Pauta';
+  marcar();
+  realcar();
+  ajustaLead();
+}
+
+let busy=false,pending=null;
+async function go(){
+  const h=location.hash.slice(1)||'inicio';
+  if(busy){pending=h;return}
+  if(reduce||!app.animate){paint(h);scrollTo(0,0);return}
+  busy=true;
+  try{
+    const MOB=matchMedia('(max-width:760px)').matches;
+    await app.animate(MOB?[{opacity:1},{opacity:0}]:[{opacity:1,transform:'translateY(0)',filter:'blur(0)'},{opacity:0,transform:'translateY(-10px)',filter:'blur(6px)'}],{duration:MOB?180:420,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished;
+    scrollTo({top:0,behavior:'instant'});
+    paint(pending||h);pending=null;
+    app.getAnimations().forEach(a=>a.cancel());
+    await app.animate(MOB?[{opacity:0},{opacity:1}]:[{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0)'}],{duration:MOB?320:700,easing:'cubic-bezier(.22,.61,.36,1)'}).finished;
+  }catch(e){paint(h)}
+  busy=false;
+  if(pending){const p=pending;pending=null;if(p!==h)go()}
+}
+
+document.addEventListener('input',e=>{const q=e.target.closest('[data-q]');if(!q)return;const k=q.dataset.q;BQ[k]=q.value.trim();const id={blog:'lista',um:'umlista',cur:'curlista'}[k];const el=document.getElementById(id);if(!el)return;el.innerHTML=k==='blog'?lista():k==='um'?umLista():pacLista();el.querySelectorAll('.rv').forEach(x=>x.classList.remove('rv'))});
+document.addEventListener('click',e=>{const dc=e.target.closest('.dchip');if(dc){decF=dc.dataset.dc;document.querySelectorAll('.dchip').forEach(x=>x.classList.toggle('on',x===dc));const l=document.getElementById('declista');l.style.transition='opacity .2s';l.style.opacity=0;setTimeout(()=>{l.innerHTML=decLista();l.querySelectorAll('.rv').forEach(x=>x.classList.remove('rv'));l.style.opacity=1},200);return}
+  const ob=e.target.closest('[data-obra]');if(ob){location.hash='obra-'+ob.dataset.obra;return}
+  const f=e.target.closest('[data-f]');if(f)filtro=f.dataset.f;
+  const dqb=e.target.closest('.dqchip');if(dqb){dqF=dqb.dataset.dq;document.querySelectorAll('.dqchip').forEach(x=>x.classList.toggle('on',x===dqb));const l=document.getElementById('dqlista');l.style.opacity=0;setTimeout(()=>{l.innerHTML=dqLista();l.style.opacity=1},250)}
+  const um=e.target.closest('.umchip');if(um){umF=um.dataset.um;document.querySelectorAll('.umchip').forEach(x=>x.classList.toggle('on',x===um));const l=document.getElementById('umlista');l.style.transition='opacity .2s';l.style.opacity=0;setTimeout(()=>{l.innerHTML=umLista();l.querySelectorAll('.rv').forEach(x=>x.classList.remove('rv'));l.style.opacity=1},200);return}
+  const c=e.target.closest('.chip:not(.cchip):not(.dqchip):not(.umchip):not(.dchip)');
+  if(c){filtro=c.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));marcar();const bt=document.getElementById('bt');if(bt&&bt.animate){bt.animate([{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(4px)'}],{duration:250,easing:'ease-in'}).finished.then(()=>{bt.innerHTML=titulo();bt.animate([{opacity:0,filter:'blur(4px)'},{opacity:1,filter:'blur(0)'}],{duration:450,easing:'ease-out'})})}else if(bt)bt.innerHTML=titulo();const l=document.getElementById('lista');l.classList.add('out');setTimeout(()=>{l.innerHTML=lista();l.classList.remove('out');l.querySelectorAll('.rv').forEach((el,i)=>{el.style.animationDelay=i*70+'ms'})},300)}
+  const sm=e.target.closest('[data-go]');if(sm){const d=document.getElementById(sm.dataset.go);if(d){d.open=true;d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}}
+  const cc=e.target.closest('.cchip');if(cc){curF=cc.dataset.cc;document.querySelectorAll('.cchip').forEach(x=>x.classList.toggle('on',x===cc));const l=document.getElementById('curlista');l.style.opacity=0;setTimeout(()=>{l.innerHTML=pacLista();l.style.opacity=1},250)}
+  const ar=e.target.closest('.arr');
+  if(ar){const r=ar.parentElement.querySelector('.rail');const c1=r.querySelector('.um');r.scrollBy({left:(c1.offsetWidth+18)*ar.dataset.dir})}
+  const nl=e.target.closest('a[href^="#"]');
+  if(nl&&nl.getAttribute('href')===location.hash){e.preventDefault();go()}
+  else if(nl&&!location.hash&&nl.getAttribute('href')==='#inicio'){e.preventDefault();go()}
+});
+document.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('.rail');if(!r)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const c1=r.querySelector('.um');r.scrollBy({left:(c1.offsetWidth+18)*(e.key==='ArrowRight'?1:-1)})}});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='form')return;e.preventDefault();
+  const n=document.getElementById('fn').value.trim(),m=document.getElementById('fe').value.trim(),ok=document.getElementById('ok');
+  ok.classList.remove('show');void ok.offsetWidth;
+  if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.style.background='#fbe1ea';ok.textContent='Preencha seu nome e um e-mail válido.';}
+  else{ok.style.background='';ok.textContent='Obrigada, '+n+'! Esta é uma demonstração: nenhuma inscrição foi enviada.';}
+  ok.classList.add('show');
+});
+addEventListener('hashchange',go);
+const topo=document.getElementById('topo');
+addEventListener('scroll',()=>topo.classList.toggle('on',scrollY>500),{passive:true});
+topo.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+paint(location.hash.slice(1)||'inicio');
+}
+</script>
+</body>
+</html>
